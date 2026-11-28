@@ -6,7 +6,7 @@ import Mubashir from '../Member/Mub.jpg';
 import Mazahir from '../Member/Mazahir.jpg';
 import Sharafat from '../Member/Sharafat.jpg';
 import Fida from '../Member/Fida.jpg';
-import Liaqat from '../Member/liaqat.png';
+// import Liaqat from '../Member/liaqat.png';
 import Shakeel from '../Member/Shakeel.jpg';
 import Mubarak from '../Member/Mubarak.jpg';
 import Zahid from '../Member/Zahid.jpg';
