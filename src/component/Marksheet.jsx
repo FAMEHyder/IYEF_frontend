@@ -17,7 +17,7 @@ import {
   Alert,
   Divider,
 } from "@mui/material";
-import PrintIcon from "@mui/icons-material/Print";
+import PrintOutlinedIcon from "@mui/icons-material/PrintOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -83,15 +83,7 @@ const Marksheet = () => {
   if (errorMsg || !marksheetData) {
     return (
       <Container maxWidth="sm" sx={{ py: 8 }}>
-        <Paper
-          elevation={0}
-          sx={{
-            p: 4,
-            textAlign: "center",
-            borderRadius: 4,
-            border: "1px solid #A7F3D0",
-          }}
-        >
+        <Paper elevation={0} sx={{ p: 4, textAlign: "center", borderRadius: 3.5, border: "1px solid #DCE7E0" }}>
           <Alert severity="warning" sx={{ mb: 3, textAlign: "left" }}>
             {errorMsg}
           </Alert>
@@ -104,36 +96,11 @@ const Marksheet = () => {
   }
 
   const subjects = [
-    {
-      id: 1,
-      name: marksheetData.Subject1 || "English",
-      maxMarks: 75,
-      obtainedMarks: Number(marksheetData.english ?? 0),
-    },
-    {
-      id: 2,
-      name: marksheetData.Subject2 || "Subject 2",
-      maxMarks: 75,
-      obtainedMarks: Number(marksheetData.mathScience ?? marksheetData.urdu ?? 0),
-    },
-    {
-      id: 3,
-      name: marksheetData.Subject3 || "Subject 3",
-      maxMarks: 75,
-      obtainedMarks: Number(marksheetData.physics ?? marksheetData.pakStd ?? 0),
-    },
-    {
-      id: 4,
-      name: marksheetData.Subject4 || "Subject 4",
-      maxMarks: 75,
-      obtainedMarks: Number(marksheetData.chemistry ?? marksheetData.generalScience ?? 0),
-    },
-    {
-      id: 5,
-      name: marksheetData.Subject5 || "Subject 5",
-      maxMarks: 75,
-      obtainedMarks: Number(marksheetData.biology ?? marksheetData.mathArts ?? 0),
-    },
+    { id: 1, name: marksheetData.Subject1 || "English", maxMarks: 75, obtainedMarks: Number(marksheetData.english ?? 0) },
+    { id: 2, name: marksheetData.Subject2 || "Subject 2", maxMarks: 75, obtainedMarks: Number(marksheetData.mathScience ?? marksheetData.urdu ?? 0) },
+    { id: 3, name: marksheetData.Subject3 || "Subject 3", maxMarks: 75, obtainedMarks: Number(marksheetData.physics ?? marksheetData.pakStd ?? 0) },
+    { id: 4, name: marksheetData.Subject4 || "Subject 4", maxMarks: 75, obtainedMarks: Number(marksheetData.chemistry ?? marksheetData.generalScience ?? 0) },
+    { id: 5, name: marksheetData.Subject5 || "Subject 5", maxMarks: 75, obtainedMarks: Number(marksheetData.biology ?? marksheetData.mathArts ?? 0) },
   ];
 
   const totalMarks = subjects.reduce((acc, s) => acc + s.maxMarks, 0);
@@ -148,12 +115,7 @@ const Marksheet = () => {
         <Button variant="outlined" startIcon={<ArrowBackIcon />} onClick={() => navigate("/results")}>
           Back to Search
         </Button>
-        <Button
-          variant="contained"
-          startIcon={<PrintIcon />}
-          onClick={() => window.print()}
-          sx={{ background: "linear-gradient(90deg, #064E3B 0%, #059669 100%)" }}
-        >
+        <Button variant="contained" startIcon={<PrintOutlinedIcon />} onClick={() => window.print()}>
           Print / Save PDF
         </Button>
       </Box>
@@ -162,90 +124,95 @@ const Marksheet = () => {
         elevation={0}
         sx={{
           p: { xs: 3, sm: 5 },
-          borderRadius: 3,
-          border: "3px solid #064E3B",
-          boxShadow: "0 18px 40px rgba(6, 78, 59, 0.12)",
+          borderRadius: 2.5,
+          border: "2px solid #081C15",
+          outline: "1px solid #C6DDD0",
+          outlineOffset: "-8px",
           bgcolor: "#FFFFFF",
         }}
       >
-        {/* Header */}
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2, mb: 2, textAlign: "center" }}>
           <Box
             component="img"
             src={logo}
             alt="IYEF"
-            sx={{ width: 64, height: 64, borderRadius: "50%", border: "2px solid #059669", objectFit: "cover" }}
+            sx={{ width: 60, height: 60, borderRadius: "50%", border: "1.5px solid #1B4332", objectFit: "cover" }}
           />
           <Box>
-            <Typography variant="h5" fontWeight={800} color="#064E3B">
+            <Typography variant="h5" fontWeight={800} color="#081C15" letterSpacing="0.02em">
               IQRA YOUTH EDUCATIONAL FOUNDATION
             </Typography>
-            <Typography variant="subtitle2" color="#047857" fontWeight={700} letterSpacing={1}>
-              PRE-BOARD EXAMINATION RESULT CARD — {marksheetData.examinationYear}
+            <Typography
+              variant="caption"
+              sx={{ color: "#2D6A4F", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}
+            >
+              Pre-Board Examination Result Card — {marksheetData.examinationYear}
             </Typography>
           </Box>
         </Box>
 
-        <Divider sx={{ borderColor: "#A7F3D0", my: 2.5 }} />
+        <Divider sx={{ borderColor: "#DCE7E0", my: 2.5 }} />
 
-        {/* Student Info */}
         <Grid container spacing={2} sx={{ mb: 3 }}>
           <Grid item xs={12} sm={6}>
-            <Typography variant="body2" color="#3F6254">
-              Student Name: <strong style={{ color: "#0F291E" }}>{registrationData?.fullName || studentData?.fullName || "Student"}</strong>
+            <Typography variant="body2" color="#4A6358">
+              Student Name:{" "}
+              <strong style={{ color: "#081C15" }}>{registrationData?.fullName || studentData?.fullName || "Student"}</strong>
             </Typography>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <Typography variant="body2" color="#3F6254">
-              Roll Number: <strong style={{ color: "#064E3B" }}>{marksheetData.rollno}</strong>
+            <Typography variant="body2" color="#4A6358">
+              Roll Number:{" "}
+              <strong style={{ color: "#1B4332", fontFamily: '"JetBrains Mono", monospace' }}>{marksheetData.rollno}</strong>
             </Typography>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <Typography variant="body2" color="#3F6254">
-              Class: <strong style={{ color: "#0F291E" }}>{registrationData?.Class || studentData?.Class || "N/A"}</strong>
+            <Typography variant="body2" color="#4A6358">
+              Class: <strong style={{ color: "#081C15" }}>{registrationData?.Class || studentData?.Class || "N/A"}</strong>
             </Typography>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <Typography variant="body2" color="#3F6254">
-              Institution: <strong style={{ color: "#0F291E" }}>{registrationData?.institution || "IYEF Affiliated"}</strong>
+            <Typography variant="body2" color="#4A6358">
+              Institution: <strong style={{ color: "#081C15" }}>{registrationData?.institution || "IYEF Affiliated"}</strong>
             </Typography>
           </Grid>
         </Grid>
 
-        {/* Marks Table */}
-        <TableContainer component={Paper} elevation={0} sx={{ border: "1px solid #A7F3D0", borderRadius: 2 }}>
+        <TableContainer component={Paper} elevation={0} sx={{ border: "1px solid #DCE7E0", borderRadius: 2 }}>
           <Table>
             <TableHead>
-              <TableRow sx={{ bgcolor: "#064E3B" }}>
+              <TableRow sx={{ bgcolor: "#081C15" }}>
                 <TableCell sx={{ color: "#FFFFFF", fontWeight: 700 }}>S.No.</TableCell>
                 <TableCell sx={{ color: "#FFFFFF", fontWeight: 700 }}>Subject</TableCell>
                 <TableCell align="center" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
-                  Maximum Marks
+                  Maximum
                 </TableCell>
                 <TableCell align="center" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
-                  Obtained Marks
+                  Obtained
                 </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {subjects.map((subject) => (
-                <TableRow key={subject.id} sx={{ "&:nth-of-type(even)": { bgcolor: "#F4FAF7" } }}>
-                  <TableCell>{subject.id}</TableCell>
+                <TableRow key={subject.id} sx={{ "&:nth-of-type(even)": { bgcolor: "#FAFCFB" } }}>
+                  <TableCell sx={{ fontFamily: '"JetBrains Mono", monospace' }}>{subject.id}</TableCell>
                   <TableCell sx={{ fontWeight: 600 }}>{subject.name}</TableCell>
-                  <TableCell align="center">{subject.maxMarks}</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, color: "#064E3B" }}>
+                  <TableCell align="center" sx={{ fontFamily: '"JetBrains Mono", monospace' }}>
+                    {subject.maxMarks}
+                  </TableCell>
+                  <TableCell align="center" sx={{ fontFamily: '"JetBrains Mono", monospace', fontWeight: 700, color: "#1B4332" }}>
                     {subject.obtainedMarks}
                   </TableCell>
                 </TableRow>
               ))}
-              <TableRow sx={{ bgcolor: "#ECFDF5" }}>
-                <TableCell colSpan={2} sx={{ fontWeight: 800, color: "#064E3B" }}>
+              <TableRow sx={{ bgcolor: "#EDF6F0" }}>
+                <TableCell colSpan={2} sx={{ fontWeight: 800, color: "#081C15" }}>
                   Grand Total
                 </TableCell>
-                <TableCell align="center" sx={{ fontWeight: 800, color: "#064E3B" }}>
+                <TableCell align="center" sx={{ fontFamily: '"JetBrains Mono", monospace', fontWeight: 800, color: "#081C15" }}>
                   {totalMarks}
                 </TableCell>
-                <TableCell align="center" sx={{ fontWeight: 800, color: "#064E3B" }}>
+                <TableCell align="center" sx={{ fontFamily: '"JetBrains Mono", monospace', fontWeight: 800, color: "#081C15" }}>
                   {totalObtained}
                 </TableCell>
               </TableRow>
@@ -253,45 +220,43 @@ const Marksheet = () => {
           </Table>
         </TableContainer>
 
-        {/* Summary Footer */}
         <Grid container spacing={2} sx={{ mt: 3, alignItems: "center" }}>
           <Grid item xs={6} sm={4}>
-            <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "#F4FAF7", border: "1px solid #D1FAE5", textAlign: "center" }}>
-              <Typography variant="caption" color="#3F6254">
+            <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "#FAFCFB", border: "1px solid #DCE7E0", textAlign: "center" }}>
+              <Typography variant="caption" color="#4A6358">
                 Percentage
               </Typography>
-              <Typography variant="h6" fontWeight={800} color="#064E3B">
+              <Typography sx={{ fontFamily: '"JetBrains Mono", monospace', fontWeight: 700, fontSize: "1.2rem", color: "#081C15" }}>
                 {percentage}%
               </Typography>
             </Box>
           </Grid>
           <Grid item xs={6} sm={4}>
-            <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "#F4FAF7", border: "1px solid #D1FAE5", textAlign: "center" }}>
-              <Typography variant="caption" color="#3F6254">
+            <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "#FAFCFB", border: "1px solid #DCE7E0", textAlign: "center" }}>
+              <Typography variant="caption" color="#4A6358">
                 Grade
               </Typography>
-              <Typography variant="h6" fontWeight={800} color="#064E3B">
+              <Typography sx={{ fontFamily: '"JetBrains Mono", monospace', fontWeight: 700, fontSize: "1.2rem", color: "#081C15" }}>
                 {grade}
               </Typography>
             </Box>
           </Grid>
-          <Grid item xs={12} sm={4}>
-            <Box sx={{ textAlign: "center" }}>
-              <Chip
-                label={passed ? "STATUS: PASSED" : "STATUS: NEEDS IMPROVEMENT"}
-                sx={{
-                  bgcolor: passed ? "#10B981" : "#FCA5A5",
-                  color: passed ? "#042F24" : "#7F1D1D",
-                  fontWeight: 800,
-                  px: 1.5,
-                  py: 2.2,
-                }}
-              />
-            </Box>
+          <Grid item xs={12} sm={4} sx={{ textAlign: "center" }}>
+            <Chip
+              label={passed ? "STATUS: PASSED" : "STATUS: NEEDS IMPROVEMENT"}
+              sx={{
+                bgcolor: passed ? "#D8F3DC" : "#FEE2E2",
+                color: passed ? "#081C15" : "#7F1D1D",
+                border: passed ? "1px solid #74C69D" : "1px solid #FCA5A5",
+                fontWeight: 800,
+                px: 1.5,
+                py: 2.2,
+              }}
+            />
           </Grid>
         </Grid>
 
-        <Typography variant="caption" display="block" align="center" color="#3F6254" sx={{ mt: 4 }}>
+        <Typography variant="caption" display="block" align="center" color="#4A6358" sx={{ mt: 4 }}>
           Official Computer-Generated Pre-Board Marksheet • Iqra Youth Educational Foundation (Roundu, Skardu)
         </Typography>
       </Paper>

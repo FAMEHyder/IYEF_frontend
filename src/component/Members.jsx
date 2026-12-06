@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Box, Container, Grid, Paper, Typography, Avatar, Chip, Divider } from "@mui/material";
-import SchoolIcon from "@mui/icons-material/School";
+import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
-import PhoneIcon from "@mui/icons-material/Phone";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
+import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 
 import Zeeshan from "../Member/Me.jpg";
 import Nawaz from "../Member/nawaz.jpg";
@@ -145,30 +145,34 @@ const Members = () => {
   const [selected, setSelected] = useState(members[0]);
 
   return (
-    <Container maxWidth="xl" sx={{ py: 5 }}>
-      <Box textAlign="center" mb={4.5}>
-        <Chip label="Leadership & Core Committee" sx={{ bgcolor: "#D1FAE5", color: "#064E3B", fontWeight: 700, mb: 1.5 }} />
-        <Typography variant="h4" fontWeight={800} color="#064E3B">
-          Meet Our Team
+    <Container maxWidth="xl" sx={{ py: { xs: 5, md: 7 } }}>
+      <Box mb={5}>
+        <Typography
+          variant="caption"
+          sx={{ color: "#2D6A4F", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", display: "block", mb: 1 }}
+        >
+          Leadership Directory
         </Typography>
-        <Typography variant="body1" color="#3F6254" mt={0.5}>
-          Click any member card to view their full profile and role at IYEF
+        <Typography variant="h3" sx={{ color: "#081C15", fontSize: { xs: "2rem", md: "2.8rem" } }}>
+          Core Committee & Office Bearers
+        </Typography>
+        <Typography variant="body1" color="#4A6358" mt={0.8}>
+          Select any member to inspect their academic credentials and role within IYEF.
         </Typography>
       </Box>
 
       <Grid container spacing={4} alignItems="flex-start">
-        {/* Selected Member Spotlight */}
         <Grid item xs={12} md={4}>
           <Paper
             elevation={0}
             sx={{
               p: 3.5,
-              borderRadius: 4,
-              background: "linear-gradient(160deg, #042F24 0%, #064E3B 55%, #047857 100%)",
-              color: "#FFFFFF",
+              borderRadius: 3.5,
+              bgcolor: "#081C15",
+              color: "#EDF6F0",
+              border: "1px solid #1B4332",
               position: { md: "sticky" },
               top: { md: 96 },
-              boxShadow: "0 20px 42px rgba(6, 78, 59, 0.22)",
             }}
           >
             <Box textAlign="center">
@@ -176,50 +180,54 @@ const Members = () => {
                 src={selected.image}
                 alt={selected.name}
                 sx={{
-                  width: 150,
-                  height: 150,
+                  width: 132,
+                  height: 132,
                   mx: "auto",
                   mb: 2,
-                  border: "4px solid #34D399",
-                  boxShadow: "0 10px 24px rgba(0,0,0,0.3)",
+                  border: "2.5px solid #52B788",
                 }}
               />
-              <Typography variant="h5" fontWeight={800}>
+              <Typography variant="h5" fontWeight={700} color="#FFFFFF">
                 {selected.name}
               </Typography>
               <Chip
                 label={selected.role}
                 size="small"
-                sx={{ bgcolor: "#10B981", color: "#042F24", fontWeight: 800, mt: 1, mb: 2 }}
+                sx={{ bgcolor: "#1B4332", color: "#D8F3DC", fontWeight: 700, mt: 1, mb: 1, border: "1px solid #40916C" }}
               />
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(167, 243, 208, 0.25)", my: 2 }} />
+            <Divider sx={{ borderColor: "rgba(216, 243, 220, 0.14)", my: 2.5 }} />
 
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.4 }}>
-              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
-                <SchoolIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
-                <Typography variant="body2">
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+              <Box sx={{ display: "flex", gap: 1.4, alignItems: "flex-start" }}>
+                <SchoolOutlinedIcon fontSize="small" sx={{ color: "#74C69D", mt: 0.2 }} />
+                <Typography variant="body2" sx={{ color: "rgba(237, 246, 240, 0.9)" }}>
                   <strong>{selected.qualification}</strong> — {selected.institution}
                 </Typography>
               </Box>
-              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
-                <WorkOutlineIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
-                <Typography variant="body2">{selected.profession}</Typography>
+              <Box sx={{ display: "flex", gap: 1.4, alignItems: "flex-start" }}>
+                <WorkOutlineIcon fontSize="small" sx={{ color: "#74C69D", mt: 0.2 }} />
+                <Typography variant="body2" sx={{ color: "rgba(237, 246, 240, 0.85)" }}>
+                  {selected.profession}
+                </Typography>
               </Box>
-              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
-                <PhoneIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
-                <Typography variant="body2">{selected.phone}</Typography>
+              <Box sx={{ display: "flex", gap: 1.4, alignItems: "flex-start" }}>
+                <PhoneOutlinedIcon fontSize="small" sx={{ color: "#74C69D", mt: 0.2 }} />
+                <Typography variant="body2" sx={{ fontFamily: '"JetBrains Mono", monospace', fontSize: "0.82rem" }}>
+                  {selected.phone}
+                </Typography>
               </Box>
-              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
-                <LocationOnIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
-                <Typography variant="body2">{selected.address}</Typography>
+              <Box sx={{ display: "flex", gap: 1.4, alignItems: "flex-start" }}>
+                <LocationOnOutlinedIcon fontSize="small" sx={{ color: "#74C69D", mt: 0.2 }} />
+                <Typography variant="body2" sx={{ color: "rgba(237, 246, 240, 0.85)" }}>
+                  {selected.address}
+                </Typography>
               </Box>
             </Box>
           </Paper>
         </Grid>
 
-        {/* Member Grid */}
         <Grid item xs={12} md={8}>
           <Grid container spacing={2.5}>
             {members.map((member) => {
@@ -231,20 +239,19 @@ const Members = () => {
                     elevation={0}
                     sx={{
                       cursor: "pointer",
-                      p: 2.2,
+                      p: 2.5,
                       height: "100%",
                       borderRadius: 3,
-                      border: isSelected ? "2px solid #059669" : "1px solid #D1FAE5",
-                      bgcolor: isSelected ? "#ECFDF5" : "#FFFFFF",
+                      border: isSelected ? "1.5px solid #1B4332" : "1px solid #DCE7E0",
+                      bgcolor: isSelected ? "#EDF6F0" : "#FFFFFF",
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
                       textAlign: "center",
-                      transition: "0.22s ease",
+                      transition: "all 0.22s cubic-bezier(0.16, 1, 0.3, 1)",
                       "&:hover": {
-                        transform: "translateY(-4px)",
-                        borderColor: "#10B981",
-                        boxShadow: "0 12px 26px rgba(6, 78, 59, 0.1)",
+                        transform: "translateY(-3px)",
+                        borderColor: "#2D6A4F",
                       },
                     }}
                   >
@@ -252,19 +259,19 @@ const Members = () => {
                       src={member.image}
                       alt={member.name}
                       sx={{
-                        width: 92,
-                        height: 92,
-                        mb: 1.5,
-                        border: isSelected ? "3px solid #059669" : "2px solid #A7F3D0",
+                        width: 84,
+                        height: 84,
+                        mb: 1.6,
+                        border: isSelected ? "2px solid #1B4332" : "1.5px solid #D3E0D8",
                       }}
                     />
-                    <Typography variant="subtitle1" fontWeight={800} color="#064E3B">
+                    <Typography variant="subtitle1" fontWeight={700} color="#081C15">
                       {member.name}
                     </Typography>
-                    <Typography variant="caption" fontWeight={700} color="#059669" sx={{ mb: 0.5 }}>
+                    <Typography variant="caption" fontWeight={700} color="#2D6A4F" sx={{ mb: 0.4 }}>
                       {member.role}
                     </Typography>
-                    <Typography variant="caption" color="#3F6254">
+                    <Typography variant="caption" color="#4A6358">
                       {member.qualification}
                     </Typography>
                   </Paper>

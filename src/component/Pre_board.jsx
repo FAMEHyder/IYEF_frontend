@@ -18,10 +18,9 @@ import {
   Paper,
   Alert,
   CircularProgress,
-  Chip,
 } from "@mui/material";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
@@ -136,30 +135,31 @@ const Pre_board = () => {
 
   if (submitted) {
     return (
-      <Container maxWidth="sm" sx={{ py: 8 }}>
+      <Container maxWidth="sm" sx={{ py: 9 }}>
         <Paper
           elevation={0}
           sx={{
             p: 5,
             textAlign: "center",
-            borderRadius: 4,
-            border: "1px solid #A7F3D0",
-            boxShadow: "0 20px 40px rgba(6, 78, 59, 0.12)",
+            borderRadius: 3.5,
+            border: "1px solid #DCE7E0",
+            bgcolor: "#FFFFFF",
           }}
         >
-          <CheckCircleIcon sx={{ fontSize: 64, color: "#10B981", mb: 2 }} />
-          <Typography variant="h4" fontWeight={800} color="#064E3B" gutterBottom>
-            Registration Submitted!
+          <CheckCircleOutlinedIcon sx={{ fontSize: 56, color: "#2D6A4F", mb: 2 }} />
+          <Typography variant="h4" fontWeight={800} color="#081C15" gutterBottom>
+            Registration Recorded
           </Typography>
-          <Typography variant="body1" color="#3F6254" sx={{ mb: 3 }}>
-            Your Pre-Board Examination form and payment receipt have been recorded successfully.
+          <Typography variant="body2" color="#4A6358" sx={{ mb: 3.5, lineHeight: 1.7 }}>
+            Your Pre-Board Examination application and payment receipt have been submitted
+            successfully.
           </Typography>
-          <Box sx={{ display: "flex", gap: 2, justifyContent: "center" }}>
+          <Box sx={{ display: "flex", gap: 1.5, justifyContent: "center" }}>
             <Button variant="contained" onClick={() => navigate("/profile")}>
-              View My Profile
+              View Profile
             </Button>
             <Button variant="outlined" onClick={() => navigate("/")}>
-              Back to Home
+              Return Home
             </Button>
           </Box>
         </Paper>
@@ -186,31 +186,33 @@ const Pre_board = () => {
       { name: "relationship", label: "Relationship with Candidate" },
       { name: "guardianPhoneNumber", label: "Guardian Phone Number" },
     ],
-    [{ name: "images", label: "Upload EasyPaisa / Bank Payment Receipt Screenshot", type: "file" }],
+    [{ name: "images", label: "Upload EasyPaisa / Bank Payment Receipt", type: "file" }],
   ];
 
   return (
-    <Container maxWidth="md" sx={{ py: 5 }}>
+    <Container maxWidth="md" sx={{ py: { xs: 5, md: 7 } }}>
       <Paper
         elevation={0}
         sx={{
           p: { xs: 3, sm: 5 },
-          borderRadius: 4,
-          border: "1px solid #A7F3D0",
-          boxShadow: "0 18px 40px rgba(6, 78, 59, 0.1)",
+          borderRadius: 3.5,
+          border: "1px solid #DCE7E0",
+          bgcolor: "#FFFFFF",
         }}
       >
-        <Box textAlign="center" mb={4}>
-          <Chip label="IYEF Pre-Board Portal" sx={{ bgcolor: "#D1FAE5", color: "#064E3B", fontWeight: 700, mb: 1.5 }} />
-          <Typography variant="h4" fontWeight={800} color="#064E3B">
-            Pre-Board Registration Form
+        <Box mb={4}>
+          <Typography
+            variant="caption"
+            sx={{ color: "#2D6A4F", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", display: "block", mb: 0.8 }}
+          >
+            Examination Portal
           </Typography>
-          <Typography variant="body2" color="#3F6254" mt={0.5}>
-            Complete all 4 steps to register for the upcoming IYEF Pre-Board Examination
+          <Typography variant="h3" sx={{ color: "#081C15", fontSize: { xs: "1.9rem", md: "2.4rem" } }}>
+            Pre-Board Registration
           </Typography>
         </Box>
 
-        <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 4 }}>
+        <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 4.5 }}>
           {steps.map((label) => (
             <Step key={label}>
               <StepLabel>{label}</StepLabel>
@@ -248,7 +250,7 @@ const Pre_board = () => {
                   >
                     {field.type === "radio" ? (
                       <FormControl>
-                        <Typography variant="subtitle2" fontWeight={700} color="#064E3B" mb={0.5}>
+                        <Typography variant="subtitle2" fontWeight={700} color="#081C15" mb={0.5}>
                           {field.label}
                         </Typography>
                         <RadioGroup row name={field.name}>
@@ -271,8 +273,8 @@ const Pre_board = () => {
                       </FormControl>
                     ) : field.type === "file" ? (
                       <Box>
-                        <Alert severity="info" sx={{ mb: 2, bgcolor: "#ECFDF5", color: "#064E3B", border: "1px solid #A7F3D0" }}>
-                          Please send your exam fee via EasyPaisa (<strong>0344-5254658</strong>) and upload the
+                        <Alert severity="info" sx={{ mb: 2.5, bgcolor: "#EDF6F0", color: "#081C15", border: "1px solid #C6DDD0" }}>
+                          Transfer the examination fee via EasyPaisa (<strong>0344-5254658</strong>) and upload the
                           transaction screenshot below.
                         </Alert>
                         <Box
@@ -283,18 +285,18 @@ const Pre_board = () => {
                             alignItems: "center",
                             justifyContent: "center",
                             p: 4,
-                            border: "2px dashed #10B981",
+                            border: "1.5px dashed #52B788",
                             borderRadius: 3,
-                            bgcolor: "#F4FAF7",
+                            bgcolor: "#FAFCFB",
                             cursor: "pointer",
-                            "&:hover": { bgcolor: "#ECFDF5" },
+                            "&:hover": { bgcolor: "#EDF6F0" },
                           }}
                         >
-                          <CloudUploadIcon sx={{ fontSize: 42, color: "#059669", mb: 1 }} />
-                          <Typography variant="subtitle1" fontWeight={700} color="#064E3B">
+                          <CloudUploadOutlinedIcon sx={{ fontSize: 40, color: "#1B4332", mb: 1 }} />
+                          <Typography variant="subtitle1" fontWeight={700} color="#081C15">
                             {field.label}
                           </Typography>
-                          <Typography variant="caption" color="#3F6254">
+                          <Typography variant="caption" color="#4A6358">
                             PNG, JPG, JPEG, or WEBP (Max 5MB)
                           </Typography>
                           <input
@@ -316,7 +318,7 @@ const Pre_board = () => {
                               component="img"
                               src={previewUrl}
                               alt="Receipt preview"
-                              sx={{ maxHeight: 220, borderRadius: 2, border: "2px solid #A7F3D0" }}
+                              sx={{ maxHeight: 220, borderRadius: 2, border: "1px solid #C6DDD0" }}
                             />
                           </Box>
                         )}
@@ -328,7 +330,7 @@ const Pre_board = () => {
                       </Box>
                     ) : field.type === "dropdown" ? (
                       <FormControl fullWidth>
-                        <Typography variant="subtitle2" fontWeight={700} color="#064E3B" mb={0.5}>
+                        <Typography variant="subtitle2" fontWeight={700} color="#081C15" mb={0.5}>
                           {field.label}
                         </Typography>
                         <Field as={Select} name={field.name} displayEmpty error={touched[field.name] && !!errors[field.name]}>
@@ -367,18 +369,13 @@ const Pre_board = () => {
                 <Button variant="outlined" disabled={activeStep === 0 || submitting} onClick={handleBack}>
                   Back
                 </Button>
-                <Button
-                  variant="contained"
-                  type="submit"
-                  disabled={submitting}
-                  sx={{ background: "linear-gradient(90deg, #064E3B 0%, #059669 100%)", px: 4 }}
-                >
+                <Button variant="contained" type="submit" disabled={submitting} sx={{ px: 4 }}>
                   {submitting ? (
                     <CircularProgress size={22} color="inherit" />
                   ) : activeStep === steps.length - 1 ? (
                     "Submit Registration"
                   ) : (
-                    "Next Step"
+                    "Continue"
                   )}
                 </Button>
               </Box>

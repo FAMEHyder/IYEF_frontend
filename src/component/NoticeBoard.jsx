@@ -9,12 +9,9 @@ import {
   Typography,
   CircularProgress,
   Alert,
-  Chip,
   TextField,
   InputAdornment,
 } from "@mui/material";
-import CampaignIcon from "@mui/icons-material/Campaign";
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import SearchIcon from "@mui/icons-material/Search";
 import { API_BASE } from "../authContext/auth";
 
@@ -45,37 +42,45 @@ const NoticeBoard = () => {
   );
 
   return (
-    <Container maxWidth="lg" sx={{ py: 5 }}>
-      <Box textAlign="center" mb={4}>
-        <Chip
-          icon={<CampaignIcon sx={{ color: "#064E3B !important" }} />}
-          label="Official Announcements"
-          sx={{ bgcolor: "#D1FAE5", color: "#064E3B", fontWeight: 700, mb: 1.5 }}
-        />
-        <Typography variant="h4" fontWeight={800} color="#064E3B">
-          IYEF Notice Board
-        </Typography>
-        <Typography variant="body1" color="#3F6254" mt={0.6}>
-          Stay updated with exam schedules, scholarship deadlines, and community events
-        </Typography>
-
-        <Box sx={{ maxWidth: 420, mx: "auto", mt: 3 }}>
-          <TextField
-            fullWidth
-            size="small"
-            placeholder="Search notices..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon sx={{ color: "#059669" }} />
-                </InputAdornment>
-              ),
-              sx: { bgcolor: "#FFFFFF", borderRadius: 3 },
-            }}
-          />
+    <Container maxWidth="xl" sx={{ py: { xs: 5, md: 7 } }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          gap: 3,
+          mb: 5,
+          pb: 3,
+          borderBottom: "1px solid #DCE7E0",
+        }}
+      >
+        <Box>
+          <Typography
+            variant="caption"
+            sx={{ color: "#2D6A4F", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", display: "block", mb: 1 }}
+          >
+            Official Circulars
+          </Typography>
+          <Typography variant="h3" sx={{ color: "#081C15", fontSize: { xs: "2rem", md: "2.8rem" } }}>
+            Notice Board
+          </Typography>
         </Box>
+
+        <TextField
+          size="small"
+          placeholder="Search notices..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          sx={{ minWidth: { xs: "100%", sm: 300 } }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon sx={{ color: "#40916C" }} fontSize="small" />
+              </InputAdornment>
+            ),
+          }}
+        />
       </Box>
 
       {loading ? (
@@ -83,12 +88,12 @@ const NoticeBoard = () => {
           <CircularProgress color="primary" />
         </Box>
       ) : error ? (
-        <Alert severity="error" sx={{ maxWidth: 600, mx: "auto" }}>
+        <Alert severity="error" sx={{ maxWidth: 600 }}>
           {error}
         </Alert>
       ) : filtered.length === 0 ? (
-        <Box textAlign="center" py={6}>
-          <Typography variant="h6" color="#3F6254">
+        <Box py={8} textAlign="center">
+          <Typography variant="h6" color="#4A6358">
             No notices found.
           </Typography>
         </Box>
@@ -101,30 +106,41 @@ const NoticeBoard = () => {
                 sx={{
                   height: "100%",
                   borderRadius: 3,
-                  border: "1px solid #A7F3D0",
-                  borderTop: "4px solid #059669",
-                  transition: "0.25s",
+                  border: "1px solid #DCE7E0",
+                  bgcolor: "#FFFFFF",
+                  transition: "all 0.22s ease",
                   "&:hover": {
-                    transform: "translateY(-4px)",
-                    boxShadow: "0 14px 30px rgba(6, 78, 59, 0.12)",
+                    borderColor: "#1B4332",
+                    transform: "translateY(-3px)",
                   },
                 }}
               >
                 <CardContent sx={{ p: 3, display: "flex", flexDirection: "column", height: "100%" }}>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.8, mb: 1.5 }}>
-                    <CalendarTodayIcon sx={{ fontSize: 15, color: "#059669" }} />
-                    <Typography variant="caption" fontWeight={700} color="#047857">
-                      {new Date(notice.date).toLocaleDateString("en-PK", {
-                        year: "numeric",
-                        month: "short",
-                        day: "numeric",
-                      })}
-                    </Typography>
-                  </Box>
-                  <Typography variant="h6" fontWeight={800} color="#064E3B" gutterBottom>
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      fontFamily: '"JetBrains Mono", monospace',
+                      fontWeight: 600,
+                      color: "#2D6A4F",
+                      bgcolor: "#EDF6F0",
+                      border: "1px solid #D3E0D8",
+                      px: 1.2,
+                      py: 0.4,
+                      borderRadius: 1.5,
+                      alignSelf: "flex-start",
+                      mb: 2,
+                    }}
+                  >
+                    {new Date(notice.date).toLocaleDateString("en-PK", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </Typography>
+                  <Typography variant="h6" fontWeight={700} color="#081C15" gutterBottom>
                     {notice.title}
                   </Typography>
-                  <Typography variant="body2" color="#3F6254" sx={{ lineHeight: 1.65, flexGrow: 1 }}>
+                  <Typography variant="body2" color="#4A6358" sx={{ lineHeight: 1.7, flexGrow: 1 }}>
                     {notice.description}
                   </Typography>
                 </CardContent>

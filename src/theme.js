@@ -3,44 +3,68 @@ import { createTheme } from "@mui/material/styles";
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#059669",
-      dark: "#064E3B",
-      light: "#34D399",
+      main: "#1B4332",
+      dark: "#081C15",
+      light: "#40916C",
       contrastText: "#FFFFFF",
     },
     secondary: {
-      main: "#0F766E",
-      dark: "#115E59",
-      light: "#5EEAD4",
+      main: "#2D6A4F",
+      dark: "#1B4332",
+      light: "#74C69D",
       contrastText: "#FFFFFF",
     },
     background: {
-      default: "#F4FAF7",
+      default: "#FAFCFB",
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#0F291E",
-      secondary: "#3F6254",
+      primary: "#081C15",
+      secondary: "#4A6358",
     },
+    divider: "#DCE7E0",
     success: {
-      main: "#10B981",
+      main: "#2D6A4F",
     },
   },
   typography: {
     fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    h1: { fontFamily: '"Playfair Display", serif', fontWeight: 800 },
-    h2: { fontFamily: '"Playfair Display", serif', fontWeight: 700 },
-    h3: { fontFamily: '"Playfair Display", serif', fontWeight: 700 },
-    h4: { fontWeight: 800 },
-    h5: { fontWeight: 700 },
-    h6: { fontWeight: 700 },
+    h1: {
+      fontFamily: '"Cormorant Garamond", Georgia, serif',
+      fontWeight: 700,
+      letterSpacing: "-0.02em",
+    },
+    h2: {
+      fontFamily: '"Cormorant Garamond", Georgia, serif',
+      fontWeight: 700,
+      letterSpacing: "-0.02em",
+    },
+    h3: {
+      fontFamily: '"Cormorant Garamond", Georgia, serif',
+      fontWeight: 700,
+      letterSpacing: "-0.015em",
+    },
+    h4: {
+      fontFamily: '"Plus Jakarta Sans", sans-serif',
+      fontWeight: 800,
+      letterSpacing: "-0.02em",
+    },
+    h5: {
+      fontWeight: 700,
+      letterSpacing: "-0.015em",
+    },
+    h6: {
+      fontWeight: 700,
+      letterSpacing: "-0.01em",
+    },
     button: {
       textTransform: "none",
       fontWeight: 600,
+      letterSpacing: "-0.005em",
     },
   },
   shape: {
-    borderRadius: 14,
+    borderRadius: 12,
   },
   components: {
     MuiButton: {
@@ -50,8 +74,23 @@ const theme = createTheme({
           paddingInline: 20,
           paddingBlock: 10,
           boxShadow: "none",
+          transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
           "&:hover": {
-            boxShadow: "0 6px 18px rgba(5, 150, 105, 0.22)",
+            boxShadow: "none",
+          },
+        },
+        containedPrimary: {
+          backgroundColor: "#1B4332",
+          "&:hover": {
+            backgroundColor: "#081C15",
+          },
+        },
+        outlinedPrimary: {
+          borderColor: "#BFD4C7",
+          color: "#1B4332",
+          "&:hover": {
+            borderColor: "#1B4332",
+            backgroundColor: "#EDF6F0",
           },
         },
       },
@@ -63,9 +102,31 @@ const theme = createTheme({
         },
       },
     },
-    MuiTextField: {
-      defaultProps: {
-        variant: "outlined",
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: 10,
+          backgroundColor: "#FFFFFF",
+          "& .MuiOutlinedInput-notchedOutline": {
+            borderColor: "#D3E0D8",
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            borderColor: "#52B788",
+          },
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+            borderColor: "#1B4332",
+            borderWidth: "1.5px",
+          },
+        },
+      },
+    },
+    MuiStepIcon: {
+      styleOverrides: {
+        root: {
+          color: "#D3E0D8",
+          "&.Mui-active": { color: "#1B4332" },
+          "&.Mui-completed": { color: "#40916C" },
+        },
       },
     },
   },

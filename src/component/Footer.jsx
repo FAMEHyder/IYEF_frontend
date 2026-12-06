@@ -1,5 +1,5 @@
 import { Box, Typography, Grid, Link, Container, IconButton, Divider } from "@mui/material";
-import { Facebook, WhatsApp, Instagram, Email, Phone, LocationOn } from "@mui/icons-material";
+import { Facebook, WhatsApp, Instagram } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../authContext/auth";
 import NL from "../image/navbarLogo.png";
@@ -21,16 +21,16 @@ const Footer = () => {
       component="footer"
       className="no-print"
       sx={{
-        background: "linear-gradient(180deg, #064E3B 0%, #042F24 100%)",
-        color: "#ECFDF5",
-        pt: 6,
-        pb: 3,
-        mt: 8,
-        borderTop: "3px solid #10B981",
+        bgcolor: "#081C15",
+        color: "#D8F3DC",
+        pt: 7,
+        pb: 4,
+        mt: 10,
+        borderTop: "1px solid #1B4332",
       }}
     >
       <Container maxWidth="xl">
-        <Grid container spacing={4}>
+        <Grid container spacing={5}>
           <Grid item xs={12} md={4}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
               <Box
@@ -38,53 +38,54 @@ const Footer = () => {
                 src={NL}
                 alt="IYEF"
                 sx={{
-                  width: 48,
-                  height: 48,
+                  width: 42,
+                  height: 42,
                   borderRadius: "50%",
-                  border: "2px solid #34D399",
-                  bgcolor: "white",
+                  border: "1.5px solid #52B788",
+                  bgcolor: "#FFFFFF",
                   objectFit: "cover",
                 }}
               />
               <Box>
-                <Typography variant="h6" fontWeight={800} color="#FFFFFF">
+                <Typography variant="subtitle1" fontWeight={800} color="#FFFFFF">
                   IYEF
                 </Typography>
-                <Typography variant="caption" color="#A7F3D0">
+                <Typography variant="caption" color="#74C69D">
                   Iqra Youth Educational Foundation
                 </Typography>
               </Box>
             </Box>
-            <Typography variant="body2" sx={{ color: "rgba(236, 253, 245, 0.8)", lineHeight: 1.75 }}>
-              Dedicated to nurturing morally upright, educated, and capable youth in the Roundu
-              region of Gilgit-Baltistan through scholarships, pre-board examinations, and moral
-              training.
+            <Typography variant="body2" sx={{ color: "rgba(216, 243, 220, 0.72)", lineHeight: 1.8, maxWidth: 340 }}>
+              Empowering students across Roundu, Skardu, and Gilgit-Baltistan through ethical
+              guidance, standardized Pre-Board examinations, and academic scholarships.
             </Typography>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={2.5}>
-            <Typography variant="subtitle1" fontWeight={700} color="#34D399" gutterBottom>
-              Quick Links
+          <Grid item xs={6} sm={4} md={2.5}>
+            <Typography
+              variant="caption"
+              sx={{ color: "#74C69D", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", display: "block", mb: 2 }}
+            >
+              Navigation
             </Typography>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
               {[
-                { label: "Home", action: () => navigate("/") },
-                { label: "Our Team", action: () => navigate("/members") },
+                { label: "Overview", action: () => navigate("/") },
+                { label: "Leadership Team", action: () => navigate("/members") },
                 { label: "Notice Board", action: () => navigate("/noticeboard") },
-                { label: "Pre-Board Registration", action: () => handleProtectedNav("/pre_board") },
-                { label: "Check Results", action: () => navigate("/results") },
-                { label: "Contact Us", action: () => navigate("/contact") },
+                { label: "Pre-Board Portal", action: () => handleProtectedNav("/pre_board") },
+                { label: "Exam Results", action: () => navigate("/results") },
               ].map((item) => (
                 <Link
                   key={item.label}
                   component="button"
                   onClick={item.action}
-                  underline="hover"
+                  underline="none"
                   sx={{
                     textAlign: "left",
-                    color: "rgba(236, 253, 245, 0.85)",
-                    fontSize: "0.88rem",
-                    "&:hover": { color: "#34D399" },
+                    color: "rgba(216, 243, 220, 0.8)",
+                    fontSize: "0.86rem",
+                    "&:hover": { color: "#FFFFFF" },
                   }}
                 >
                   {item.label}
@@ -93,82 +94,64 @@ const Footer = () => {
             </Box>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={3}>
-            <Typography variant="subtitle1" fontWeight={700} color="#34D399" gutterBottom>
-              Contact Info
+          <Grid item xs={6} sm={4} md={3}>
+            <Typography
+              variant="caption"
+              sx={{ color: "#74C69D", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", display: "block", mb: 2 }}
+            >
+              Headquarters
             </Typography>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2, fontSize: "0.88rem" }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "rgba(236, 253, 245, 0.85)" }}>
-                <Phone fontSize="small" sx={{ color: "#34D399" }} />
-                <span>+92-344 5254658 / +92-346 4640837</span>
-              </Box>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "rgba(236, 253, 245, 0.85)" }}>
-                <Email fontSize="small" sx={{ color: "#34D399" }} />
-                <span>iyefofficial@gmail.com</span>
-              </Box>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "rgba(236, 253, 245, 0.85)" }}>
-                <LocationOn fontSize="small" sx={{ color: "#34D399" }} />
-                <span>Roundu, Skardu, Gilgit-Baltistan</span>
-              </Box>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.1, fontSize: "0.86rem", color: "rgba(216, 243, 220, 0.8)" }}>
+              <span>Roundu, Skardu, Gilgit-Baltistan</span>
+              <span>iyefofficial@gmail.com</span>
+              <span>+92 344 5254658</span>
+              <span>+92 346 4640837</span>
             </Box>
           </Grid>
 
-          <Grid item xs={12} md={2.5}>
-            <Typography variant="subtitle1" fontWeight={700} color="#34D399" gutterBottom>
-              Connect With Us
-            </Typography>
-            <Typography variant="body2" sx={{ color: "rgba(236, 253, 245, 0.75)", mb: 1.5 }}>
-              Follow our official channels for announcements & exam updates.
+          <Grid item xs={12} sm={4} md={2.5}>
+            <Typography
+              variant="caption"
+              sx={{ color: "#74C69D", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", display: "block", mb: 2 }}
+            >
+              Community
             </Typography>
             <Box sx={{ display: "flex", gap: 1 }}>
-              <IconButton
-                component="a"
-                href="https://www.facebook.com/profile.php?id=100083205736945"
-                target="_blank"
-                rel="noreferrer"
-                sx={{
-                  bgcolor: "rgba(16, 185, 129, 0.16)",
-                  color: "#ECFDF5",
-                  "&:hover": { bgcolor: "#10B981", color: "#042F24" },
-                }}
-              >
-                <Facebook fontSize="small" />
-              </IconButton>
-              <IconButton
-                component="a"
-                href="https://chat.whatsapp.com/Ee1j1Utvi3n2JQA24KrajX"
-                target="_blank"
-                rel="noreferrer"
-                sx={{
-                  bgcolor: "rgba(16, 185, 129, 0.16)",
-                  color: "#ECFDF5",
-                  "&:hover": { bgcolor: "#10B981", color: "#042F24" },
-                }}
-              >
-                <WhatsApp fontSize="small" />
-              </IconButton>
-              <IconButton
-                component="a"
-                href="https://www.instagram.com/iyef14?igsh=YWh3cTc4YnlnamJ6"
-                target="_blank"
-                rel="noreferrer"
-                sx={{
-                  bgcolor: "rgba(16, 185, 129, 0.16)",
-                  color: "#ECFDF5",
-                  "&:hover": { bgcolor: "#10B981", color: "#042F24" },
-                }}
-              >
-                <Instagram fontSize="small" />
-              </IconButton>
+              {[
+                { icon: <Facebook fontSize="small" />, href: "https://www.facebook.com/profile.php?id=100083205736945" },
+                { icon: <WhatsApp fontSize="small" />, href: "https://chat.whatsapp.com/Ee1j1Utvi3n2JQA24KrajX" },
+                { icon: <Instagram fontSize="small" />, href: "https://www.instagram.com/iyef14?igsh=YWh3cTc4YnlnamJ6" },
+              ].map((social, i) => (
+                <IconButton
+                  key={i}
+                  component="a"
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  sx={{
+                    border: "1px solid rgba(116, 198, 157, 0.25)",
+                    color: "#D8F3DC",
+                    borderRadius: 2,
+                    "&:hover": { bgcolor: "#1B4332", borderColor: "#52B788", color: "#FFFFFF" },
+                  }}
+                >
+                  {social.icon}
+                </IconButton>
+              ))}
             </Box>
           </Grid>
         </Grid>
 
-        <Divider sx={{ my: 3.5, borderColor: "rgba(52, 211, 153, 0.2)" }} />
+        <Divider sx={{ my: 4, borderColor: "rgba(216, 243, 220, 0.12)" }} />
 
-        <Typography variant="body2" align="center" sx={{ color: "rgba(236, 253, 245, 0.68)" }}>
-          © {new Date().getFullYear()} Iqra Youth Educational Foundation (IYEF). All rights reserved.
-        </Typography>
+        <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 1 }}>
+          <Typography variant="caption" sx={{ color: "rgba(216, 243, 220, 0.58)" }}>
+            © {new Date().getFullYear()} Iqra Youth Educational Foundation (IYEF). All rights reserved.
+          </Typography>
+          <Typography variant="caption" sx={{ color: "rgba(216, 243, 220, 0.58)" }}>
+            Academic Excellence & Moral Integrity
+          </Typography>
+        </Box>
       </Container>
     </Box>
   );

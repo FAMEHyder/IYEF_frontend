@@ -13,9 +13,7 @@ import {
   Divider,
   CircularProgress,
 } from "@mui/material";
-import SchoolIcon from "@mui/icons-material/School";
-import AssignmentTurnedInIcon from "@mui/icons-material/AssignmentTurnedIn";
-import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import LogoutIcon from "@mui/icons-material/Logout";
 
 const UserProfile = () => {
@@ -53,77 +51,76 @@ const UserProfile = () => {
   const marksheets = Array.isArray(user.Marksheet) ? user.Marksheet : [];
 
   return (
-    <Container maxWidth="lg" sx={{ py: 5 }}>
-      <Grid container spacing={3}>
-        {/* Left Profile Card */}
+    <Container maxWidth="lg" sx={{ py: 6 }}>
+      <Box mb={4}>
+        <Typography
+          variant="caption"
+          sx={{ color: "#2D6A4F", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", display: "block", mb: 0.5 }}
+        >
+          Student Dashboard
+        </Typography>
+        <Typography variant="h3" sx={{ color: "#081C15", fontSize: { xs: "2rem", md: "2.5rem" } }}>
+          Academic Profile
+        </Typography>
+      </Box>
+
+      <Grid container spacing={3.5}>
         <Grid item xs={12} md={4}>
           <Paper
             elevation={0}
             sx={{
               p: 3.5,
-              textAlign: "center",
-              borderRadius: 4,
-              border: "1px solid #A7F3D0",
-              background: "linear-gradient(180deg, #064E3B 0%, #047857 100%)",
-              color: "#FFFFFF",
-              boxShadow: "0 16px 36px rgba(6, 78, 59, 0.16)",
+              borderRadius: 3.5,
+              bgcolor: "#081C15",
+              color: "#EDF6F0",
+              border: "1px solid #1B4332",
             }}
           >
             <Avatar
               sx={{
-                width: 100,
-                height: 100,
-                mx: "auto",
+                width: 84,
+                height: 84,
                 mb: 2,
-                bgcolor: "#10B981",
-                color: "#042F24",
-                fontSize: "2rem",
+                bgcolor: "#1B4332",
+                color: "#D8F3DC",
+                fontSize: "1.7rem",
                 fontWeight: 800,
-                border: "3px solid #A7F3D0",
+                border: "2px solid #52B788",
               }}
             >
               {initials}
             </Avatar>
-            <Typography variant="h5" fontWeight={800}>
+            <Typography variant="h5" fontWeight={700} color="#FFFFFF">
               {user.fullName}
             </Typography>
-            <Typography variant="body2" sx={{ color: "#A7F3D0", mb: 2 }}>
+            <Typography variant="body2" sx={{ color: "#74C69D", mb: 2 }}>
               @{user.userName}
             </Typography>
-            <Chip
-              icon={<SchoolIcon sx={{ color: "#042F24 !important" }} />}
-              label={user.Class}
-              sx={{ bgcolor: "#34D399", color: "#042F24", fontWeight: 700, mb: 3 }}
-            />
+            <Chip label={user.Class} size="small" sx={{ bgcolor: "#D8F3DC", color: "#081C15", fontWeight: 700, mb: 3 }} />
 
-            <Divider sx={{ borderColor: "rgba(167, 243, 208, 0.25)", mb: 2.5 }} />
+            <Divider sx={{ borderColor: "rgba(216, 243, 220, 0.14)", mb: 2.5 }} />
 
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
               <Button
                 fullWidth
                 variant="contained"
                 onClick={() => navigate("/pre_board")}
-                sx={{
-                  bgcolor: "#10B981",
-                  color: "#042F24",
-                  fontWeight: 700,
-                  "&:hover": { bgcolor: "#34D399" },
-                }}
+                sx={{ bgcolor: "#52B788", color: "#081C15", fontWeight: 700, "&:hover": { bgcolor: "#74C69D" } }}
               >
                 Pre-Board Registration
               </Button>
               <Button
                 fullWidth
                 variant="outlined"
-                startIcon={<LogoutIcon />}
+                startIcon={<LogoutIcon fontSize="small" />}
                 onClick={() => {
                   logout();
                   navigate("/");
                 }}
                 sx={{
-                  color: "#ECFDF5",
-                  borderColor: "rgba(167, 243, 208, 0.45)",
-                  "&:hover": { bgcolor: "rgba(255,255,255,0.1)", borderColor: "#FFFFFF" },
+                  color: "#D8F3DC",
+                  borderColor: "rgba(216, 243, 220, 0.25)",
+                  "&:hover": { bgcolor: "rgba(255,255,255,0.06)", borderColor: "#D8F3DC" },
                 }}
               >
                 Sign Out
@@ -132,22 +129,11 @@ const UserProfile = () => {
           </Paper>
         </Grid>
 
-        {/* Right Details */}
         <Grid item xs={12} md={8} sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-          {/* Personal Details */}
-          <Paper
-            elevation={0}
-            sx={{
-              p: 3.5,
-              borderRadius: 4,
-              border: "1px solid #D1FAE5",
-              bgcolor: "#FFFFFF",
-            }}
-          >
-            <Typography variant="h6" fontWeight={800} color="#064E3B" gutterBottom>
-              Student Information
+          <Paper elevation={0} sx={{ p: 3.5, borderRadius: 3.5, border: "1px solid #DCE7E0", bgcolor: "#FFFFFF" }}>
+            <Typography variant="h6" fontWeight={700} color="#081C15" mb={2}>
+              Personal Details
             </Typography>
-            <Divider sx={{ mb: 2.5, borderColor: "#ECFDF5" }} />
             <Grid container spacing={2}>
               {[
                 { label: "Full Name", value: user.fullName },
@@ -158,11 +144,11 @@ const UserProfile = () => {
                 { label: "Address", value: user.address },
               ].map((item) => (
                 <Grid item xs={12} sm={6} key={item.label}>
-                  <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "#F4FAF7", border: "1px solid #E6F4ED" }}>
-                    <Typography variant="caption" color="#3F6254" fontWeight={600}>
+                  <Box sx={{ p: 1.6, borderRadius: 2, bgcolor: "#F6FBF8", border: "1px solid #E3EFE8" }}>
+                    <Typography variant="caption" color="#4A6358" fontWeight={600}>
                       {item.label}
                     </Typography>
-                    <Typography variant="body1" fontWeight={700} color="#0F291E">
+                    <Typography variant="body2" fontWeight={700} color="#081C15" mt={0.2}>
                       {item.value || "N/A"}
                     </Typography>
                   </Box>
@@ -171,98 +157,73 @@ const UserProfile = () => {
             </Grid>
           </Paper>
 
-          {/* Pre-Board Registrations */}
-          <Paper
-            elevation={0}
-            sx={{
-              p: 3.5,
-              borderRadius: 4,
-              border: "1px solid #D1FAE5",
-              bgcolor: "#FFFFFF",
-            }}
-          >
+          <Paper elevation={0} sx={{ p: 3.5, borderRadius: 3.5, border: "1px solid #DCE7E0", bgcolor: "#FFFFFF" }}>
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2 }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <AssignmentTurnedInIcon sx={{ color: "#059669" }} />
-                <Typography variant="h6" fontWeight={800} color="#064E3B">
-                  Pre-Board Registrations ({registrations.length})
-                </Typography>
-              </Box>
+              <Typography variant="h6" fontWeight={700} color="#081C15">
+                Pre-Board Registrations ({registrations.length})
+              </Typography>
               <Button size="small" variant="outlined" onClick={() => navigate("/pre_board")}>
                 + New Form
               </Button>
             </Box>
 
             {registrations.length === 0 ? (
-              <Typography variant="body2" color="#3F6254">
-                You haven&apos;t submitted a Pre-Board Exam registration yet.
+              <Typography variant="body2" color="#4A6358">
+                No Pre-Board registration submitted yet.
               </Typography>
             ) : (
-              <Grid container spacing={2}>
+              <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
                 {registrations.map((reg, idx) => (
-                  <Grid item xs={12} key={reg._id || idx}>
-                    <Box
-                      sx={{
-                        p: 2,
-                        borderRadius: 2.5,
-                        bgcolor: "#ECFDF5",
-                        border: "1px solid #A7F3D0",
-                        display: "flex",
-                        flexWrap: "wrap",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        gap: 2,
-                      }}
-                    >
-                      <Box>
-                        <Typography variant="subtitle1" fontWeight={700} color="#064E3B">
-                          {reg.Class} — {reg.field} ({reg.institution})
-                        </Typography>
-                        <Typography variant="body2" color="#3F6254">
-                          Guardian: {reg.guardianName} ({reg.relationship}) • CNIC: {reg.cnic}
-                        </Typography>
-                      </Box>
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                        <Chip label="Submitted" size="small" sx={{ bgcolor: "#10B981", color: "#042F24", fontWeight: 700 }} />
-                        {reg.images?.[0] && (
-                          <Button
-                            size="small"
-                            variant="outlined"
-                            component="a"
-                            href={`${API_BASE}/${reg.images[0]}`}
-                            target="_blank"
-                          >
-                            View Receipt
-                          </Button>
-                        )}
-                      </Box>
+                  <Box
+                    key={reg._id || idx}
+                    sx={{
+                      p: 2,
+                      borderRadius: 2.5,
+                      bgcolor: "#F6FBF8",
+                      border: "1px solid #D3E0D8",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    <Box>
+                      <Typography variant="subtitle2" fontWeight={700} color="#081C15">
+                        {reg.Class} — {reg.field} ({reg.institution})
+                      </Typography>
+                      <Typography variant="caption" color="#4A6358">
+                        Guardian: {reg.guardianName} ({reg.relationship}) • CNIC: {reg.cnic}
+                      </Typography>
                     </Box>
-                  </Grid>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                      <Chip label="Submitted" size="small" sx={{ bgcolor: "#D8F3DC", color: "#1B4332", fontWeight: 700 }} />
+                      {reg.images?.[0] && (
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          endIcon={<ArrowOutwardIcon sx={{ fontSize: 14 }} />}
+                          component="a"
+                          href={`${API_BASE}/${reg.images[0]}`}
+                          target="_blank"
+                        >
+                          Receipt
+                        </Button>
+                      )}
+                    </Box>
+                  </Box>
                 ))}
-              </Grid>
+              </Box>
             )}
           </Paper>
 
-          {/* Marksheets */}
-          <Paper
-            elevation={0}
-            sx={{
-              p: 3.5,
-              borderRadius: 4,
-              border: "1px solid #D1FAE5",
-              bgcolor: "#FFFFFF",
-            }}
-          >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
-              <EmojiEventsIcon sx={{ color: "#059669" }} />
-              <Typography variant="h6" fontWeight={800} color="#064E3B">
-                Published Results ({marksheets.length})
-              </Typography>
-            </Box>
-
+          <Paper elevation={0} sx={{ p: 3.5, borderRadius: 3.5, border: "1px solid #DCE7E0", bgcolor: "#FFFFFF" }}>
+            <Typography variant="h6" fontWeight={700} color="#081C15" mb={2}>
+              Published Results ({marksheets.length})
+            </Typography>
             {marksheets.length === 0 ? (
-              <Typography variant="body2" color="#3F6254">
-                No exam results have been published to your account yet.
+              <Typography variant="body2" color="#4A6358">
+                No results published to your account yet.
               </Typography>
             ) : (
               <Grid container spacing={2}>
@@ -272,18 +233,21 @@ const UserProfile = () => {
                       sx={{
                         p: 2,
                         borderRadius: 2.5,
-                        bgcolor: "#F4FAF7",
-                        border: "1px solid #A7F3D0",
+                        bgcolor: "#F6FBF8",
+                        border: "1px solid #D3E0D8",
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
                       }}
                     >
                       <Box>
-                        <Typography variant="subtitle1" fontWeight={700} color="#064E3B">
-                          Roll No: {ms.rollno}
+                        <Typography
+                          variant="subtitle2"
+                          sx={{ fontFamily: '"JetBrains Mono", monospace', fontWeight: 700, color: "#081C15" }}
+                        >
+                          Roll #{ms.rollno}
                         </Typography>
-                        <Typography variant="body2" color="#3F6254">
+                        <Typography variant="caption" color="#4A6358">
                           Exam Year: {ms.examinationYear}
                         </Typography>
                       </Box>
@@ -292,10 +256,7 @@ const UserProfile = () => {
                         variant="contained"
                         onClick={() =>
                           navigate("/marksheet", {
-                            state: {
-                              RollNo: ms.rollno,
-                              ExaminationYear: ms.examinationYear,
-                            },
+                            state: { RollNo: ms.rollno, ExaminationYear: ms.examinationYear },
                           })
                         }
                       >

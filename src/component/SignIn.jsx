@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   Container,
+  Grid,
   Paper,
   TextField,
   Typography,
@@ -14,11 +15,11 @@ import {
 } from "@mui/material";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore, API_BASE } from "../authContext/auth";
+import logo from "../image/navbarLogo.png";
 
 const SignIn = () => {
   const [userName, setUserName] = useState("");
@@ -63,115 +64,125 @@ const SignIn = () => {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "82vh",
-        display: "flex",
-        alignItems: "center",
-        py: 6,
-        background: "radial-gradient(circle at top right, #D1FAE5 0%, #F4FAF7 55%, #ECFDF5 100%)",
-      }}
-    >
-      <Container maxWidth="xs">
+    <Box sx={{ minHeight: "84vh", display: "flex", alignItems: "center", py: { xs: 4, md: 6 } }}>
+      <Container maxWidth="md">
         <Paper
           elevation={0}
           sx={{
-            p: { xs: 3, sm: 4 },
             borderRadius: 4,
-            border: "1px solid #A7F3D0",
-            boxShadow: "0 20px 45px rgba(6, 78, 59, 0.12)",
+            overflow: "hidden",
+            border: "1px solid #DCE7E0",
+            boxShadow: "0 24px 50px rgba(8, 28, 21, 0.08)",
           }}
         >
-          <Box textAlign="center" mb={3}>
-            <Box
+          <Grid container>
+            {/* Left Editorial Brand Panel */}
+            <Grid
+              item
+              xs={12}
+              md={5}
               sx={{
-                width: 56,
-                height: 56,
-                borderRadius: "16px",
-                background: "linear-gradient(135deg, #064E3B 0%, #10B981 100%)",
-                color: "white",
+                bgcolor: "#081C15",
+                color: "#EDF6F0",
+                p: { xs: 3.5, md: 4.5 },
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                mx: "auto",
-                mb: 2,
+                flexDirection: "column",
+                justifyContent: "space-between",
               }}
             >
-              <LockOutlinedIcon fontSize="medium" />
-            </Box>
-            <Typography variant="h5" fontWeight={800} color="#064E3B">
-              Welcome Back
-            </Typography>
-            <Typography variant="body2" color="#3F6254" mt={0.5}>
-              Sign in to your IYEF student account
-            </Typography>
-          </Box>
+              <Box>
+                <Box
+                  component="img"
+                  src={logo}
+                  alt="IYEF"
+                  sx={{ width: 48, height: 48, borderRadius: "50%", border: "1.5px solid #52B788", bgcolor: "#FFF", mb: 3 }}
+                />
+                <Typography
+                  variant="caption"
+                  sx={{ color: "#74C69D", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", display: "block", mb: 1 }}
+                >
+                  Student Portal
+                </Typography>
+                <Typography variant="h4" sx={{ fontFamily: '"Cormorant Garamond", serif', fontWeight: 700, color: "#FFFFFF", mb: 1.5 }}>
+                  Welcome back to IYEF.
+                </Typography>
+                <Typography variant="body2" sx={{ color: "rgba(216, 243, 220, 0.75)", lineHeight: 1.7 }}>
+                  Access your Pre-Board examination registrations, verify fee receipts, and download
+                  official marksheets.
+                </Typography>
+              </Box>
 
-          {error && (
-            <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2 }}>
-              {error}
-            </Alert>
-          )}
+              <Typography variant="caption" sx={{ color: "rgba(216, 243, 220, 0.55)", mt: 4 }}>
+                Roundu, Skardu • Gilgit-Baltistan
+              </Typography>
+            </Grid>
 
-          <Box component="form" onSubmit={handleSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2.2 }}>
-            <TextField
-              fullWidth
-              label="Username"
-              value={userName}
-              onChange={(e) => setUserName(e.target.value)}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <PersonOutlineIcon sx={{ color: "#059669" }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
+            {/* Right Form Panel */}
+            <Grid item xs={12} md={7} sx={{ p: { xs: 3.5, md: 5 }, bgcolor: "#FFFFFF" }}>
+              <Typography variant="h5" fontWeight={800} color="#081C15" mb={0.5}>
+                Sign In
+              </Typography>
+              <Typography variant="body2" color="#4A6358" mb={3}>
+                Enter your student credentials to continue
+              </Typography>
 
-            <TextField
-              fullWidth
-              label="Password"
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton onClick={() => setShowPassword((p) => !p)} edge="end">
-                      {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
+              {error && (
+                <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2 }}>
+                  {error}
+                </Alert>
+              )}
 
-            <Button
-              type="submit"
-              variant="contained"
-              size="large"
-              fullWidth
-              disabled={loading}
-              sx={{
-                py: 1.4,
-                fontWeight: 700,
-                background: "linear-gradient(90deg, #064E3B 0%, #059669 100%)",
-              }}
-            >
-              {loading ? <CircularProgress size={24} color="inherit" /> : "Sign In"}
-            </Button>
-          </Box>
+              <Box component="form" onSubmit={handleSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2.2 }}>
+                <TextField
+                  fullWidth
+                  label="Username"
+                  value={userName}
+                  onChange={(e) => setUserName(e.target.value)}
+                />
 
-          <Typography variant="body2" align="center" sx={{ mt: 3, color: "#3F6254" }}>
-            Don&apos;t have an account?{" "}
-            <Link
-              component="button"
-              onClick={() => navigate("/signup")}
-              underline="hover"
-              sx={{ color: "#059669", fontWeight: 700 }}
-            >
-              Create one
-            </Link>
-          </Typography>
+                <TextField
+                  fullWidth
+                  label="Password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton onClick={() => setShowPassword((p) => !p)} edge="end">
+                          {showPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="large"
+                  fullWidth
+                  disabled={loading}
+                  endIcon={!loading && <ArrowForwardIcon fontSize="small" />}
+                  sx={{ py: 1.35, mt: 0.5 }}
+                >
+                  {loading ? <CircularProgress size={22} color="inherit" /> : "Sign In"}
+                </Button>
+              </Box>
+
+              <Typography variant="body2" sx={{ mt: 3, color: "#4A6358" }}>
+                New to IYEF?{" "}
+                <Link
+                  component="button"
+                  onClick={() => navigate("/signup")}
+                  underline="hover"
+                  sx={{ color: "#1B4332", fontWeight: 700 }}
+                >
+                  Create a student account
+                </Link>
+              </Typography>
+            </Grid>
+          </Grid>
         </Paper>
       </Container>
     </Box>

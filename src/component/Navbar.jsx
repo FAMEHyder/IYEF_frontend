@@ -22,15 +22,15 @@ import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import LogoutIcon from "@mui/icons-material/Logout";
-import LoginIcon from "@mui/icons-material/Login";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import NL from "../image/navbarLogo.png";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../authContext/auth";
 
 const navLinks = [
-  { label: "Home", path: "/" },
-  { label: "Our Team", path: "/members" },
-  { label: "Notice Board", path: "/noticeboard" },
+  { label: "Overview", path: "/" },
+  { label: "Team", path: "/members" },
+  { label: "Notices", path: "/noticeboard" },
   { label: "Pre-Board", path: "/pre_board", protected: true },
   { label: "Results", path: "/results" },
   { label: "Contact", path: "/contact" },
@@ -78,13 +78,14 @@ const Navbar = () => {
         elevation={0}
         className="no-print"
         sx={{
-          background: "linear-gradient(90deg, #042F24 0%, #064E3B 55%, #047857 100%)",
-          borderBottom: "1px solid rgba(52, 211, 153, 0.25)",
-          backdropFilter: "blur(10px)",
+          bgcolor: "rgba(250, 252, 251, 0.88)",
+          backdropFilter: "blur(18px)",
+          borderBottom: "1px solid #DCE7E0",
+          color: "#081C15",
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar disableGutters sx={{ minHeight: { xs: 68, md: 78 }, justifyContent: "space-between" }}>
+          <Toolbar disableGutters sx={{ minHeight: { xs: 68, md: 76 }, justifyContent: "space-between", gap: 2 }}>
             {/* Brand */}
             <Box
               onClick={() => navigate("/")}
@@ -100,24 +101,22 @@ const Navbar = () => {
                 src={NL}
                 alt="IYEF Logo"
                 sx={{
-                  height: { xs: 44, md: 52 },
-                  width: { xs: 44, md: 52 },
+                  height: 40,
+                  width: 40,
                   borderRadius: "50%",
                   objectFit: "cover",
-                  border: "2px solid #34D399",
-                  boxShadow: "0 4px 14px rgba(0,0,0,0.28)",
-                  bgcolor: "white",
+                  border: "1.5px solid #2D6A4F",
+                  bgcolor: "#FFFFFF",
                 }}
               />
               <Box>
                 <Typography
-                  variant="subtitle1"
                   sx={{
                     fontWeight: 800,
-                    letterSpacing: 0.6,
-                    color: "#FFFFFF",
-                    lineHeight: 1.1,
-                    fontSize: { xs: "1rem", md: "1.15rem" },
+                    letterSpacing: "-0.02em",
+                    color: "#081C15",
+                    lineHeight: 1.05,
+                    fontSize: "1.05rem",
                   }}
                 >
                   IYEF
@@ -125,10 +124,11 @@ const Navbar = () => {
                 <Typography
                   variant="caption"
                   sx={{
-                    color: "#A7F3D0",
+                    color: "#4A6358",
                     display: { xs: "none", sm: "block" },
-                    fontSize: "0.72rem",
-                    letterSpacing: 0.4,
+                    fontSize: "0.7rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.02em",
                   }}
                 >
                   Iqra Youth Educational Foundation
@@ -136,8 +136,18 @@ const Navbar = () => {
               </Box>
             </Box>
 
-            {/* Desktop Nav */}
-            <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 0.5 }}>
+            {/* Center Navigation */}
+            <Box
+              sx={{
+                display: { xs: "none", md: "flex" },
+                alignItems: "center",
+                gap: 0.5,
+                bgcolor: "#F1F6F3",
+                p: 0.6,
+                borderRadius: "12px",
+                border: "1px solid #DCE7E0",
+              }}
+            >
               {navLinks.map((item) => {
                 const active = location.pathname === item.path;
                 return (
@@ -145,17 +155,16 @@ const Navbar = () => {
                     key={item.path}
                     onClick={() => handleNavigate(item)}
                     sx={{
-                      color: active ? "#ECFDF5" : "rgba(236, 253, 245, 0.82)",
-                      bgcolor: active ? "rgba(16, 185, 129, 0.25)" : "transparent",
-                      borderBottom: active ? "2px solid #34D399" : "2px solid transparent",
-                      borderRadius: "8px 8px 0 0",
+                      color: active ? "#FFFFFF" : "#354F44",
+                      bgcolor: active ? "#1B4332" : "transparent",
+                      borderRadius: "9px",
                       px: 1.8,
-                      py: 1,
-                      fontSize: "0.9rem",
+                      py: 0.7,
+                      fontSize: "0.85rem",
+                      fontWeight: active ? 700 : 600,
                       "&:hover": {
-                        bgcolor: "rgba(16, 185, 129, 0.16)",
-                        color: "#FFFFFF",
-                        boxShadow: "none",
+                        bgcolor: active ? "#081C15" : "#E3EFE8",
+                        color: active ? "#FFFFFF" : "#081C15",
                       },
                     }}
                   >
@@ -165,39 +174,37 @@ const Navbar = () => {
               })}
             </Box>
 
-            {/* Auth Actions */}
-            <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 1.5 }}>
+            {/* Right Auth Actions */}
+            <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 1 }}>
               {user ? (
                 <>
                   <Button
                     onClick={(e) => setProfileAnchor(e.currentTarget)}
                     sx={{
-                      color: "#FFFFFF",
-                      bgcolor: "rgba(255,255,255,0.1)",
-                      border: "1px solid rgba(52, 211, 153, 0.4)",
-                      borderRadius: 999,
-                      pl: 0.8,
-                      pr: 2,
+                      color: "#081C15",
+                      bgcolor: "#EDF6F0",
+                      border: "1px solid #C6DDD0",
+                      borderRadius: "999px",
+                      pl: 0.7,
+                      pr: 1.8,
                       py: 0.5,
                       gap: 1,
-                      "&:hover": {
-                        bgcolor: "rgba(16, 185, 129, 0.25)",
-                      },
+                      "&:hover": { bgcolor: "#D8F3DC" },
                     }}
                   >
                     <Avatar
                       sx={{
-                        width: 30,
-                        height: 30,
-                        bgcolor: "#10B981",
-                        color: "#042F24",
-                        fontSize: "0.8rem",
+                        width: 28,
+                        height: 28,
+                        bgcolor: "#1B4332",
+                        color: "#D8F3DC",
+                        fontSize: "0.75rem",
                         fontWeight: 800,
                       }}
                     >
                       {initials}
                     </Avatar>
-                    <Typography variant="body2" fontWeight={600}>
+                    <Typography variant="body2" fontWeight={700} fontSize="0.84rem">
                       {user.fullName?.split(" ")[0] || user.userName}
                     </Typography>
                   </Button>
@@ -206,12 +213,13 @@ const Navbar = () => {
                     open={Boolean(profileAnchor)}
                     onClose={() => setProfileAnchor(null)}
                     PaperProps={{
+                      elevation: 0,
                       sx: {
                         mt: 1.2,
                         minWidth: 190,
-                        borderRadius: 2,
-                        border: "1px solid #D1FAE5",
-                        boxShadow: "0 12px 30px rgba(6, 78, 59, 0.15)",
+                        borderRadius: 2.5,
+                        border: "1px solid #DCE7E0",
+                        boxShadow: "0 16px 36px rgba(8, 28, 21, 0.1)",
                       },
                     }}
                   >
@@ -220,12 +228,13 @@ const Navbar = () => {
                         setProfileAnchor(null);
                         navigate("/profile");
                       }}
+                      sx={{ fontSize: "0.88rem", fontWeight: 600 }}
                     >
-                      <PersonOutlineIcon fontSize="small" sx={{ mr: 1.2, color: "#059669" }} />
-                      My Profile
+                      <PersonOutlineIcon fontSize="small" sx={{ mr: 1.2, color: "#2D6A4F" }} />
+                      Student Profile
                     </MenuItem>
                     <Divider />
-                    <MenuItem onClick={handleLogout} sx={{ color: "#DC2626" }}>
+                    <MenuItem onClick={handleLogout} sx={{ color: "#B91C1C", fontSize: "0.88rem", fontWeight: 600 }}>
                       <LogoutIcon fontSize="small" sx={{ mr: 1.2 }} />
                       Sign Out
                     </MenuItem>
@@ -235,23 +244,22 @@ const Navbar = () => {
                 <>
                   <Button
                     variant="text"
-                    startIcon={<LoginIcon />}
                     onClick={() => navigate("/signin")}
-                    sx={{
-                      color: "#ECFDF5",
-                      "&:hover": { bgcolor: "rgba(255,255,255,0.1)", boxShadow: "none" },
-                    }}
+                    sx={{ color: "#1B4332", fontWeight: 700, fontSize: "0.86rem", px: 1.5 }}
                   >
                     Sign In
                   </Button>
                   <Button
                     variant="contained"
+                    endIcon={<ArrowOutwardIcon sx={{ fontSize: "16px !important" }} />}
                     onClick={() => navigate("/signup")}
                     sx={{
-                      bgcolor: "#10B981",
-                      color: "#042F24",
-                      fontWeight: 700,
-                      "&:hover": { bgcolor: "#34D399" },
+                      bgcolor: "#1B4332",
+                      color: "#FFFFFF",
+                      fontSize: "0.85rem",
+                      px: 2.2,
+                      py: 0.9,
+                      "&:hover": { bgcolor: "#081C15" },
                     }}
                   >
                     Join IYEF
@@ -260,13 +268,18 @@ const Navbar = () => {
               )}
             </Box>
 
-            {/* Mobile Hamburger */}
+            {/* Mobile Menu Button */}
             <IconButton
-              sx={{ display: { xs: "flex", md: "none" }, color: "#ECFDF5" }}
+              sx={{
+                display: { xs: "flex", md: "none" },
+                color: "#081C15",
+                border: "1px solid #DCE7E0",
+                borderRadius: 2,
+              }}
               onClick={() => setDrawerOpen(true)}
               aria-label="Open menu"
             >
-              <MenuIcon />
+              <MenuIcon fontSize="small" />
             </IconButton>
           </Toolbar>
         </Container>
@@ -279,22 +292,22 @@ const Navbar = () => {
         onClose={() => setDrawerOpen(false)}
         PaperProps={{
           sx: {
-            width: 280,
-            background: "linear-gradient(180deg, #042F24 0%, #064E3B 100%)",
-            color: "#ECFDF5",
+            width: 290,
+            bgcolor: "#081C15",
+            color: "#EDF6F0",
           },
         }}
       >
-        <Box sx={{ p: 2, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Typography variant="h6" fontWeight={800} color="#34D399">
-            IYEF Menu
+        <Box sx={{ p: 2.5, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <Typography variant="subtitle1" fontWeight={800} color="#D8F3DC" letterSpacing="0.02em">
+            IYEF NAVIGATION
           </Typography>
-          <IconButton onClick={() => setDrawerOpen(false)} sx={{ color: "#ECFDF5" }}>
-            <CloseIcon />
+          <IconButton onClick={() => setDrawerOpen(false)} sx={{ color: "#D8F3DC" }}>
+            <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
-        <Divider sx={{ borderColor: "rgba(52, 211, 153, 0.2)" }} />
-        <List sx={{ px: 1, py: 1.5 }}>
+        <Divider sx={{ borderColor: "rgba(216, 243, 220, 0.12)" }} />
+        <List sx={{ px: 1.5, py: 2 }}>
           {navLinks.map((item) => {
             const active = location.pathname === item.path;
             return (
@@ -304,14 +317,17 @@ const Navbar = () => {
                 sx={{
                   borderRadius: 2,
                   mb: 0.5,
-                  bgcolor: active ? "rgba(16, 185, 129, 0.25)" : "transparent",
+                  bgcolor: active ? "#1B4332" : "transparent",
                 }}
               >
-                <ListItemText primary={item.label} primaryTypographyProps={{ fontWeight: active ? 700 : 500 }} />
+                <ListItemText
+                  primary={item.label}
+                  primaryTypographyProps={{ fontWeight: active ? 700 : 500, fontSize: "0.95rem" }}
+                />
               </ListItemButton>
             );
           })}
-          <Divider sx={{ my: 1.5, borderColor: "rgba(52, 211, 153, 0.2)" }} />
+          <Divider sx={{ my: 2, borderColor: "rgba(216, 243, 220, 0.12)" }} />
           {user ? (
             <>
               <ListItemButton
@@ -321,16 +337,16 @@ const Navbar = () => {
                 }}
                 sx={{ borderRadius: 2 }}
               >
-                <PersonOutlineIcon sx={{ mr: 1.5, color: "#34D399" }} />
-                <ListItemText primary="My Profile" />
+                <PersonOutlineIcon sx={{ mr: 1.5, color: "#74C69D" }} fontSize="small" />
+                <ListItemText primary="Student Profile" />
               </ListItemButton>
               <ListItemButton onClick={handleLogout} sx={{ borderRadius: 2, color: "#FCA5A5" }}>
-                <LogoutIcon sx={{ mr: 1.5 }} />
+                <LogoutIcon sx={{ mr: 1.5 }} fontSize="small" />
                 <ListItemText primary="Sign Out" />
               </ListItemButton>
             </>
           ) : (
-            <Box sx={{ px: 1.5, pt: 1, display: "flex", flexDirection: "column", gap: 1 }}>
+            <Box sx={{ px: 1, pt: 1, display: "flex", flexDirection: "column", gap: 1.2 }}>
               <Button
                 fullWidth
                 variant="outlined"
@@ -338,7 +354,7 @@ const Navbar = () => {
                   setDrawerOpen(false);
                   navigate("/signin");
                 }}
-                sx={{ color: "#ECFDF5", borderColor: "#34D399" }}
+                sx={{ color: "#D8F3DC", borderColor: "rgba(216, 243, 220, 0.35)" }}
               >
                 Sign In
               </Button>
@@ -349,9 +365,9 @@ const Navbar = () => {
                   setDrawerOpen(false);
                   navigate("/signup");
                 }}
-                sx={{ bgcolor: "#10B981", color: "#042F24", fontWeight: 700 }}
+                sx={{ bgcolor: "#52B788", color: "#081C15", fontWeight: 700 }}
               >
-                Sign Up
+                Join IYEF
               </Button>
             </Box>
           )}
