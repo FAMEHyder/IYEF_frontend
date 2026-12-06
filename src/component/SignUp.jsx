@@ -1,238 +1,252 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
+  Box,
   Button,
   Container,
-  Box,
+  Grid,
+  Paper,
   TextField,
   Typography,
-  Select,
   MenuItem,
-  FormControl,
-  InputLabel,
-} from '@mui/material';
-import logo from '../image/AboutLogo.png';
-import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+  Alert,
+  CircularProgress,
+  InputAdornment,
+  IconButton,
+  Link,
+} from "@mui/material";
+import PersonAddAlt1Icon from "@mui/icons-material/PersonAddAlt1";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import { API_BASE } from "../authContext/auth";
+
+const classOptions = ["9th Arts", "10th Arts", "9th Science", "10th Science"];
 
 const SignUp = () => {
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
-    fullName: '',
-    dob: '',
-    Class: '',
-    address: '',
-    userName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
+    fullName: "",
+    dob: "",
+    Class: "",
+    address: "",
+    userName: "",
+    email: "",
+    password: "",
   });
-
-  const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+    setError("");
+    const missing = Object.values(formData).some((v) => !String(v).trim());
+    if (missing) {
+      setError("Please fill out all fields.");
+      return;
+    }
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
 
+    setLoading(true);
     try {
-      const response = await axios.post('http://localhost:8000/user/register', formData);
-      if (response.status === 201) {
-        alert('Registration successful!');
-        navigate('/signin'); 
+      const response = await axios.post(`${API_BASE}/user/register`, formData);
+      if (response.data?.status) {
+        setSuccess(true);
+        setTimeout(() => navigate("/signin"), 1200);
+      } else {
+        setError(response.data?.message || "Registration failed.");
       }
     } catch (err) {
-      console.error(err);
-      setError(err.response?.data?.message || 'Something went wrong. Please try again.');
+      setError(err.response?.data?.message || "Registration failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <Container
-      maxWidth="lg"
+    <Box
       sx={{
-        padding: { xs: 2, sm: 3, md: 4 },
-        height: 'auto',
-        width: { xs: '90%', sm: '70%', md: '50%', lg: '40%' },
-        bgcolor: 'white',
-        boxShadow: '0 5px 8px 5px rgba(255, 105, 135, 0.3)',
-        mt: { xs: 2, sm: 3, md: 4 },
-        mb: { xs: 2, sm: 3, md: 4 },
-        borderRadius: '8px',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
+        minHeight: "85vh",
+        display: "flex",
+        alignItems: "center",
+        py: 6,
+        background: "radial-gradient(circle at top left, #D1FAE5 0%, #F4FAF7 55%, #ECFDF5 100%)",
       }}
     >
-      <Box
-        sx={{
-          height: '35vh',
-          width: '400px',
-          backgroundImage: `url(${logo})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: '50%',
-          backgroundPosition: 'center',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      ></Box>
-      <Typography
-        fontSize={{ xs: '2rem', sm: '2.5rem', md: '3rem' }}
-        sx={{
-          mt: { xs: 2, sm: 3 },
-          fontFamily: 'Cambria, Cochin, Georgia, Times, "Times New Roman", serif',
-          fontWeight: 600,
-          textAlign: 'center',
-          color: 'blue',
-        }}
-      >
-        Sign Up
-      </Typography>
-
-      {error && (
-        <Typography
-          sx={{ color: 'red', mt: 2, fontSize: '0.9rem', textAlign: 'center' }}
-        >
-          {error}
-        </Typography>
-      )}
-
-      <form style={{ width: '100%' }} onSubmit={handleSubmit}>
-        <TextField
-          name="fullName"
-          label="Full Name"
-          placeholder="Enter Your Name"
-          type="text"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          required
-          value={formData.fullName}
-          onChange={handleChange}
-        />
-        <TextField
-          name="dob"
-          label="Date of Birth"
-          type="date"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          required
-          value={formData.dob}
-          onChange={handleChange}
-          InputLabelProps={{ shrink: true }}
-        />
-        <FormControl fullWidth margin="normal" required>
-          <InputLabel id="class-label">Class</InputLabel>
-          <Select
-            labelId="class-label"
-            name="Class"
-            value={formData.Class}
-            onChange={handleChange}
-          >
-            <MenuItem value="9th Arts">9th Arts</MenuItem>
-            <MenuItem value="10th Arts">10th Arts</MenuItem>
-            <MenuItem value="9th Science">9th Science</MenuItem>
-            <MenuItem value="10th Science">10th Science</MenuItem>
-          </Select>
-        </FormControl>
-        <TextField
-          name="address"
-          label="Address"
-          type="text"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          required
-          value={formData.address}
-          onChange={handleChange}
-        />
-        <TextField
-          name="userName"
-          label="User Name"
-          type="text"
-          placeholder="Enter User Name"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          required
-          value={formData.userName}
-          onChange={handleChange}
-        />
-        <TextField
-          name="email"
-          label="Email"
-          type="email"
-          placeholder="Enter Your Email"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          required
-          value={formData.email}
-          onChange={handleChange}
-        />
-        <TextField
-          name="password"
-          label="Password"
-          type="password"
-          placeholder="Enter Your Password"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          required
-          value={formData.password}
-          onChange={handleChange}
-        />
-        <TextField
-          name="confirmPassword"
-          label="Confirm Password"
-          type="password"
-          placeholder="Enter Password Again"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          required
-          value={formData.confirmPassword}
-          onChange={handleChange}
-        />
-
-        <Button
-          variant="contained"
-          fullWidth
-          type="submit"
+      <Container maxWidth="sm">
+        <Paper
+          elevation={0}
           sx={{
-            mt: 2,
-            padding: { xs: 1, sm: 1.5 },
-            fontSize: { xs: '0.9rem', sm: '1rem' },
+            p: { xs: 3, sm: 4 },
+            borderRadius: 4,
+            border: "1px solid #A7F3D0",
+            boxShadow: "0 20px 45px rgba(6, 78, 59, 0.12)",
           }}
         >
-          Register Now
-        </Button>
-      </form>
+          <Box textAlign="center" mb={3}>
+            <Box
+              sx={{
+                width: 56,
+                height: 56,
+                borderRadius: "16px",
+                background: "linear-gradient(135deg, #064E3B 0%, #10B981 100%)",
+                color: "white",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                mx: "auto",
+                mb: 2,
+              }}
+            >
+              <PersonAddAlt1Icon fontSize="medium" />
+            </Box>
+            <Typography variant="h5" fontWeight={800} color="#064E3B">
+              Student Registration
+            </Typography>
+            <Typography variant="body2" color="#3F6254" mt={0.5}>
+              Join Iqra Youth Educational Foundation
+            </Typography>
+          </Box>
 
-      <Button
-        onClick={() => navigate('/signin')}
-        sx={{
-          mt: 2,
-          fontSize: { xs: '0.8rem', sm: '1rem' },
-          color: 'blue',
-          textTransform: 'none',
-        }}
-      >
-        Already have an account? Click to Sign In
-      </Button>
-    </Container>
+          {error && (
+            <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2 }}>
+              {error}
+            </Alert>
+          )}
+          {success && (
+            <Alert severity="success" sx={{ mb: 2.5, borderRadius: 2 }}>
+              Account created successfully! Redirecting to Sign In...
+            </Alert>
+          )}
+
+          <Box component="form" onSubmit={handleSubmit}>
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  fullWidth
+                  label="Full Name"
+                  name="fullName"
+                  value={formData.fullName}
+                  onChange={handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  fullWidth
+                  label="Username"
+                  name="userName"
+                  value={formData.userName}
+                  onChange={handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  fullWidth
+                  label="Date of Birth"
+                  name="dob"
+                  type="date"
+                  InputLabelProps={{ shrink: true }}
+                  value={formData.dob}
+                  onChange={handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  select
+                  fullWidth
+                  label="Class"
+                  name="Class"
+                  value={formData.Class}
+                  onChange={handleChange}
+                >
+                  {classOptions.map((c) => (
+                    <MenuItem key={c} value={c}>
+                      {c}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  fullWidth
+                  label="Email Address"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  fullWidth
+                  label="Address"
+                  name="address"
+                  value={formData.address}
+                  onChange={handleChange}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  fullWidth
+                  label="Password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  value={formData.password}
+                  onChange={handleChange}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton onClick={() => setShowPassword((p) => !p)} edge="end">
+                          {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="large"
+                  fullWidth
+                  disabled={loading}
+                  sx={{
+                    py: 1.4,
+                    mt: 0.5,
+                    fontWeight: 700,
+                    background: "linear-gradient(90deg, #064E3B 0%, #059669 100%)",
+                  }}
+                >
+                  {loading ? <CircularProgress size={24} color="inherit" /> : "Create Account"}
+                </Button>
+              </Grid>
+            </Grid>
+          </Box>
+
+          <Typography variant="body2" align="center" sx={{ mt: 3, color: "#3F6254" }}>
+            Already have an account?{" "}
+            <Link
+              component="button"
+              onClick={() => navigate("/signin")}
+              underline="hover"
+              sx={{ color: "#059669", fontWeight: 700 }}
+            >
+              Sign In
+            </Link>
+          </Typography>
+        </Paper>
+      </Container>
+    </Box>
   );
 };
 

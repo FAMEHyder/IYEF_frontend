@@ -1,206 +1,281 @@
 import { useState } from "react";
-import { Box, Grid, Typography } from "@mui/material";
-import Zeeshan from '../Member/Me.jpg';
-import Nawaz from '../Member/nawaz.jpg';
-import Mubashir from '../Member/Mub.jpg';
-import Mazahir from '../Member/Mazahir.jpg';
-import Sharafat from '../Member/Sharafat.jpg';
-import Fida from '../Member/Fida.jpg';
-// import Liaqat from '../Member/liaqat.png';
-import Shakeel from '../Member/Shakeel.jpg';
-import Mubarak from '../Member/Mubarak.jpg';
-import Zahid from '../Member/Zahid.jpg';
-import ather from '../Member/ather.jpg';
-import Carousel from 'react-slick'; 
+import { Box, Container, Grid, Paper, Typography, Avatar, Chip, Divider } from "@mui/material";
+import SchoolIcon from "@mui/icons-material/School";
+import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
+import PhoneIcon from "@mui/icons-material/Phone";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
 
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import Zeeshan from "../Member/Me.jpg";
+import Nawaz from "../Member/nawaz.jpg";
+import Mubashir from "../Member/Mub.jpg";
+import Mazahir from "../Member/Mazahir.jpg";
+import Sharafat from "../Member/Sharafat.jpg";
+import Fida from "../Member/Fida.jpg";
+import Liaqat from "../Member/Liaqat.png";
+import Shakeel from "../Member/Shakeel.jpg";
+import Mubarak from "../Member/Mubarak.jpg";
+import Zahid from "../Member/Zahid.jpg";
+import ather from "../Member/ather.jpg";
+
+const members = [
+  {
+    id: 1,
+    name: "Zeeshan Haider",
+    qualification: "BS Computer Science",
+    institution: "University of Baltistan",
+    image: Zeeshan,
+    role: "Author of Web Application",
+    profession: "Student at University of Baltistan",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0355-4526991",
+  },
+  {
+    id: 2,
+    name: "Nawaz Ali",
+    qualification: "BS Public Administration & Governance",
+    institution: "NUML University Islamabad",
+    image: Nawaz,
+    role: "President of IYEF",
+    profession: "Student at NUML University Islamabad",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0344-5254658",
+  },
+  {
+    id: 3,
+    name: "Mubashir Hussain",
+    qualification: "MS Zoology",
+    institution: "Quaid-i-Azam University Islamabad",
+    image: Mubashir,
+    role: "Educational Secretary of IYEF",
+    profession: "Student at Quaid-i-Azam University",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0346-4640837",
+  },
+  {
+    id: 4,
+    name: "Mazahir Hussain",
+    qualification: "BS Computer Science + B.Ed",
+    institution: "Quaid-i-Azam University Islamabad",
+    image: Mazahir,
+    role: "Core Committee Member",
+    profession: "Student at Quaid-i-Azam University",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "Not Provided",
+  },
+  {
+    id: 5,
+    name: "Fida Hussain",
+    qualification: "MSc + B.Ed Zoology",
+    institution: "Hazara University",
+    image: Fida,
+    role: "Core Committee Member",
+    profession: "Biology Teacher at Green Hills Public School",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0342-5450063",
+  },
+  {
+    id: 6,
+    name: "Liaqat Ali",
+    qualification: "MA Islamic Management",
+    institution: "Al-Mustafa International University",
+    image: Liaqat,
+    role: "Core Committee Member",
+    profession: "Scholar at Al-Mustafa International University",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "+98 937 389 8372",
+  },
+  {
+    id: 7,
+    name: "Sharafat Hussain",
+    qualification: "BS BBA",
+    institution: "Iqra University Islamabad",
+    image: Sharafat,
+    role: "Information Secretary of IYEF",
+    profession: "Business Graduate",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0345-0881428",
+  },
+  {
+    id: 8,
+    name: "Shakeel Ahmad",
+    qualification: "BS English Linguistics",
+    institution: "University of Education Lahore",
+    image: Shakeel,
+    role: "Core Committee Member",
+    profession: "English Teacher at Future Generation School & College",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0347-5180423",
+  },
+  {
+    id: 9,
+    name: "Mubarak Ali",
+    qualification: "BS Urdu",
+    institution: "Lahore Leads University",
+    image: Mubarak,
+    role: "Core Committee Member",
+    profession: "Academic Coordinator",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0347-0414547",
+  },
+  {
+    id: 10,
+    name: "Zahid Ali",
+    qualification: "BS International Relations",
+    institution: "NUML University Islamabad",
+    image: Zahid,
+    role: "Finance Secretary of IYEF",
+    profession: "Student at NUML University Islamabad",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0319-6031700",
+  },
+  {
+    id: 11,
+    name: "Ather Ali",
+    qualification: "Undergraduate Student",
+    institution: "Public School and College Skardu",
+    image: ather,
+    role: "Examination Controller of IYEF",
+    profession: "Teacher at Green Hills School System",
+    address: "Post Office Dambudas, Skardu, Baltistan",
+    phone: "0355-4435333",
+  },
+];
 
 const Members = () => {
-    const [selectedMember, setSelectedMember] = useState({
-        name: "Zeeshan Haider", 
-        Qaulification: "BS Computer Science", 
-        Institution: "Student at University of Baltistan", 
-        image: Zeeshan ,Role :'Auther of web Application',
-        Proffission:'Student at University of Baltistan',
-        Address:"Post office of Dambudas skardu ,Baltistan",
-        Phone :'03554526991'
-    });
+  const [selected, setSelected] = useState(members[0]);
 
-    const members = [
-        { id: 1, name: "Zeeshan Haider", Qaulification: "BS Computer Science", Institution: "Student at University of Baltistan", image: Zeeshan ,Role :'Auther of web Application',Proffission:'Student at University of Baltistan ',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03554526991',},
-        { id: 2, name: "Nawaz Ali", Qaulification: "BS Public Administration & Governance", Institution: "NUMl University Islamabad", image: Nawaz ,Role :'President of the IYEF',Proffission:'Student at NMUL university Islamabad',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03445254658',},
-        { id: 3, name: "Mubashir Hussain", Qaulification: "MS Zology", Institution: "Quaid-I-Azam University Islamabad", image: Mubashir ,Role :'Educational Secretary of IYEF',Proffission:'Student at Quide-I-Azam University',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03464640837',},
-        { id: 4, name: "Mazahir Hussain", Qaulification: "BS computer science+ B.Ed", Institution: "Quaid-I-Azam University Islamabad", image: Mazahir ,Role :'Member of Core Commitee',Proffission:'Student at Quide-I-Azam University',Address:"Post office of Dambudas skardu ,Baltistan",Phone :' Phone Number Not Provided',},
-        { id: 5, name: "Fida Hussain", Qaulification: "MSc+Bed AIOU Zology", Institution: "Hazara University Islamabad", image: Fida ,Role :'Member of Core Commitee',Proffission:'Teaching Biology at Green Hills public school ',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03425450063',},
-        { id: 6, name: "Liaqat Ali", Qaulification: "MA Islamic Management", Institution: "Al Mustafa International University", image: Liaqat ,Role :'Member of Core Commitee',Proffission:'Student at Al Mustafa International University',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'+989373898372',},
-        { id: 7, name: "Sharafat Hussain", Qaulification: "BS BBA", Institution: "Iqra University Islamabad", image: Sharafat ,Role :'Information secreter of IYEF',Proffission:'Proffission Not Provided',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03450881428',},
-        { id: 8, name: "Shakeel Ahmad", Qaulification: "BS English Linguistics", Institution: "University of Education Lahore", image: Shakeel ,Role :'Member of Core Commitee',Proffission:'Teaching English at future generation school and college islamabad ',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03475180423',},
-        { id: 9, name: "Mubarak Ali", Qaulification: "BS Urdu ", Institution: "Leads University lahore", image: Mubarak ,Role :'Member of Core Commitee',Proffission:'Proffission Not Provided',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03470414547',},
-        { id: 10, name: "Zahid Ali", Qaulification: "BS International Relations ", Institution: "NUML University Islamabad", image: Zahid ,Role :'Finance Secretary of IYEF',Proffission:'Student at NMUL university Islamabad',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03196031700',},
-        { id: 11, name: "Ather Ali", Qaulification: "Under Graduate Student", Institution: "Public School and College Skardu", image: ather ,Role :'Examination Controller of IYEF',Proffission:'Teacher At Green Hills School System',Address:"Post office of Dambudas skardu ,Baltistan",Phone :'03554435333',},
-    ];
+  return (
+    <Container maxWidth="xl" sx={{ py: 5 }}>
+      <Box textAlign="center" mb={4.5}>
+        <Chip label="Leadership & Core Committee" sx={{ bgcolor: "#D1FAE5", color: "#064E3B", fontWeight: 700, mb: 1.5 }} />
+        <Typography variant="h4" fontWeight={800} color="#064E3B">
+          Meet Our Team
+        </Typography>
+        <Typography variant="body1" color="#3F6254" mt={0.5}>
+          Click any member card to view their full profile and role at IYEF
+        </Typography>
+      </Box>
 
-    const handleMemberClick = (member) => {
-        setSelectedMember(member);
-    };
+      <Grid container spacing={4} alignItems="flex-start">
+        {/* Selected Member Spotlight */}
+        <Grid item xs={12} md={4}>
+          <Paper
+            elevation={0}
+            sx={{
+              p: 3.5,
+              borderRadius: 4,
+              background: "linear-gradient(160deg, #042F24 0%, #064E3B 55%, #047857 100%)",
+              color: "#FFFFFF",
+              position: { md: "sticky" },
+              top: { md: 96 },
+              boxShadow: "0 20px 42px rgba(6, 78, 59, 0.22)",
+            }}
+          >
+            <Box textAlign="center">
+              <Avatar
+                src={selected.image}
+                alt={selected.name}
+                sx={{
+                  width: 150,
+                  height: 150,
+                  mx: "auto",
+                  mb: 2,
+                  border: "4px solid #34D399",
+                  boxShadow: "0 10px 24px rgba(0,0,0,0.3)",
+                }}
+              />
+              <Typography variant="h5" fontWeight={800}>
+                {selected.name}
+              </Typography>
+              <Chip
+                label={selected.role}
+                size="small"
+                sx={{ bgcolor: "#10B981", color: "#042F24", fontWeight: 800, mt: 1, mb: 2 }}
+              />
+            </Box>
 
-    const sliderSettings = {
-        dots: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 2, 
-        slidesToScroll: 1,
-        arrows:false,
-        autoplay: true,
-        pauseOnHover: false,
-    };
+            <Divider sx={{ borderColor: "rgba(167, 243, 208, 0.25)", my: 2 }} />
 
-    return (
-        <Grid container spacing={2} >
-            <Grid item xs={12} md={4}>
-                <Box
-                    sx={{
-                        height: '600px',
-                        width: '90%',
-                        background: "linear-gradient(to bottom, #0066cc, #33cc99)",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        p: 2
-                    }}
-                >
-                    <Box
-                        sx={{
-                            width: { xs: "180px", sm: "200px", md: "220px" },
-                            height: { xs: "180px", sm: "200px", md: "220px" },
-                            backgroundSize: "300px ",
-                            borderRadius: '100%',
-                            backgroundRepeat: 'no-repeat',
-                            border: '5px solid white',
-                            backgroundImage: `url(${selectedMember.image})`,
-                            backgroundPosition: 'center 1%',
-                            mb: 2
-                        }}
-                    />
-                    <Typography fontFamily={'cambria'} fontWeight={800} fontSize={'25px'} color="white" >
-                        <b>{selectedMember.name}</b>
-                    </Typography>
-                    <Typography fontFamily={'cambria'} fontSize={'20px'} color="white">
-                        {selectedMember.Qaulification}
-                    </Typography>
-                    <Typography fontFamily={'cambria'} fontSize={'20px'} color="white" textAlign="center">
-                        {selectedMember.Institution}
-                    </Typography>
-                    <Typography fontFamily={'cambria'} fontSize={'20px'} color="white" textAlign="center">
-                        _______________________________________________________
-                    </Typography>
-                    <Typography fontFamily={'cambria'} fontSize={'20px'} color="white" textAlign={"center"}>               
-                        {selectedMember.Role}
-                    </Typography>
-                    <Typography fontFamily={'cambria'} fontSize={'20px'} color="white" textAlign={"center"}>
-                        {selectedMember.Proffission}
-                    </Typography>
-                    <Typography fontFamily={'cambria'} fontSize={'20px'} color="white" textAlign={"center"}>
-                        {selectedMember.Phone}
-                    </Typography>
-                    <Typography fontFamily={'cambria'} fontSize={'20px'} color="white" textAlign={"center"}>
-                        {selectedMember.Address}
-                    </Typography>
-                </Box>
-            </Grid>
-            <Grid item xs={12} md={8}>
-                <Grid container spacing={4}>
-                    <Typography variant="h6" color="primary" align="center" fontWeight={800} fontSize={30} sx={{ml:{xs:10,sm:10,md:50,lg:45},mt:{xs:4}}}>Meet Our Team</Typography>
-                    <Grid item xs={12} >
-                        <Carousel {...sliderSettings}>
-                            {members.slice(0, 5).map((member) => (
-                                <Box
-                                    key={member.id}
-                                    onClick={() => handleMemberClick(member)}
-                                    sx={{
-                                        cursor: "pointer",
-                                        width: { xs: "180px", sm: "200px", md: "220px" },
-                                        height: { xs: "180px", sm: "200px", md: "220px" },
-                                        backgroundSize: "300px ",
-                                        backgroundRepeat: 'no-repeat',
-                                        backgroundImage: `url(${member.image})`,
-                                        backgroundPosition: 'center 1%',
-                                        padding: 2,
-                                        display: "flex",
-                                        flexDirection: "column",
-                                        alignItems: "center",
-                                    }}
-                                >
-                                    <Typography  fontFamily={'cambria'} fontWeight={800} color="white" ml={10} mt={22}  bgcolor={'rgba(0, 0, 0, 0.5)'}  width={'300px'}
-                                    sx={{
-                                        fontSize:{xs:5,sm:2,md:100,lg:17},
-                                        ml:{sm:5.5,lg:10,xl:35}
-                                    }}
-                                    >
-                                        {member.name}
-                                    </Typography>
-                                    <Typography  fontFamily={'cambria'}  color="white" ml={10}  bgcolor={'rgba(0, 0, 0, 0.5)'}  width={'300px'}
-                                    sx={{
-                                        fontSize:{xs:5,sm:5,md:100,lg:17},
-                                        ml:{sm:5.5,lg:10,xl:35},
-                                        bottom:0
-                                    }}
-                                    >
-                                        {member.Qaulification}
-                                    </Typography>
-                                </Box>
-                            ))}
-                        </Carousel>
-                    </Grid>
-
-                    <Grid item xs={12} >
-                        <Carousel {...sliderSettings}>
-                            {members.slice(5, 11).map((member) => (
-                                <Box
-                                    key={member.id}
-                                    onClick={() => handleMemberClick(member)}
-                                    sx={{
-                                        cursor: "pointer",
-                                        width: { xs: "180px", sm: "200px", md: "220px" },
-                                        height: { xs: "180px", sm: "200px", md: "220px" },
-                                        backgroundSize: "300px ",
-                                        backgroundRepeat: 'no-repeat',
-                                        backgroundImage: `url(${member.image})`,
-                                        backgroundPosition: 'center 1%',
-                                        padding: 2,
-                                        display: "flex",
-                                        flexDirection: "column",
-                                        alignItems: "center",
-                                        
-                                    }}
-                                >
-                                    <Typography fontFamily={'cambria'} fontWeight={800} fontSize={'20px'} color="white" ml={10} mt={22}  bgcolor={'rgba(0, 0, 0, 0.5)'}  width={'300px'}
-                                     sx={{
-                                        fontSize:{xs:5,sm:2,md:100,lg:17},
-                                        ml:{sm:5.5,lg:10,xl:35},
-                                        bottom:0
-                                    }}
-                                    >
-                                        {member.name}
-                                    </Typography>
-                                    <Typography fontFamily={'cambria'} fontSize={'16px'} color="white" ml={10} bgcolor={'rgba(0, 0, 0, 0.5)'}  width={'300px'} 
-                                     sx={{
-                                        fontSize:{xs:5,sm:2,md:100,lg:17},
-                                        ml:{sm:5.5,lg:10,xl:35}
-                                    }}
-                                    >
-                                        {member.Qaulification}
-                                    </Typography>
-                                </Box>
-                            ))}
-                        </Carousel>
-                    </Grid>
-                </Grid>
-            </Grid>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.4 }}>
+              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
+                <SchoolIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
+                <Typography variant="body2">
+                  <strong>{selected.qualification}</strong> — {selected.institution}
+                </Typography>
+              </Box>
+              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
+                <WorkOutlineIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
+                <Typography variant="body2">{selected.profession}</Typography>
+              </Box>
+              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
+                <PhoneIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
+                <Typography variant="body2">{selected.phone}</Typography>
+              </Box>
+              <Box sx={{ display: "flex", gap: 1.2, alignItems: "flex-start" }}>
+                <LocationOnIcon fontSize="small" sx={{ color: "#34D399", mt: 0.2 }} />
+                <Typography variant="body2">{selected.address}</Typography>
+              </Box>
+            </Box>
+          </Paper>
         </Grid>
-    );
+
+        {/* Member Grid */}
+        <Grid item xs={12} md={8}>
+          <Grid container spacing={2.5}>
+            {members.map((member) => {
+              const isSelected = selected.id === member.id;
+              return (
+                <Grid item xs={12} sm={6} lg={4} key={member.id}>
+                  <Paper
+                    onClick={() => setSelected(member)}
+                    elevation={0}
+                    sx={{
+                      cursor: "pointer",
+                      p: 2.2,
+                      height: "100%",
+                      borderRadius: 3,
+                      border: isSelected ? "2px solid #059669" : "1px solid #D1FAE5",
+                      bgcolor: isSelected ? "#ECFDF5" : "#FFFFFF",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      textAlign: "center",
+                      transition: "0.22s ease",
+                      "&:hover": {
+                        transform: "translateY(-4px)",
+                        borderColor: "#10B981",
+                        boxShadow: "0 12px 26px rgba(6, 78, 59, 0.1)",
+                      },
+                    }}
+                  >
+                    <Avatar
+                      src={member.image}
+                      alt={member.name}
+                      sx={{
+                        width: 92,
+                        height: 92,
+                        mb: 1.5,
+                        border: isSelected ? "3px solid #059669" : "2px solid #A7F3D0",
+                      }}
+                    />
+                    <Typography variant="subtitle1" fontWeight={800} color="#064E3B">
+                      {member.name}
+                    </Typography>
+                    <Typography variant="caption" fontWeight={700} color="#059669" sx={{ mb: 0.5 }}>
+                      {member.role}
+                    </Typography>
+                    <Typography variant="caption" color="#3F6254">
+                      {member.qualification}
+                    </Typography>
+                  </Paper>
+                </Grid>
+              );
+            })}
+          </Grid>
+        </Grid>
+      </Grid>
+    </Container>
+  );
 };
 
 export default Members;

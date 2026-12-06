@@ -1,135 +1,180 @@
-import { Container, Box, Typography, TextField, Button } from '@mui/material';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import logo from '../image/AboutLogo.png';
-import {useAuthStore} from '../authContext/auth';
-
+import { useState } from "react";
+import {
+  Box,
+  Button,
+  Container,
+  Paper,
+  TextField,
+  Typography,
+  Alert,
+  InputAdornment,
+  IconButton,
+  CircularProgress,
+  Link,
+} from "@mui/material";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import { useAuthStore, API_BASE } from "../authContext/auth";
 
 const SignIn = () => {
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const navigate = useNavigate();
-  const [userName, setuserName] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-    const {login } = useAuthStore();
-  
+  const login = useAuthStore((state) => state.login);
 
-  const handleLogin = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
+    if (!userName.trim() || !password) {
+      setError("Please enter both username and password.");
+      return;
+    }
 
+    setLoading(true);
     try {
-      const response = await axios.post('http://localhost:8000/user/login', {
-        userName,
+      const response = await axios.post(`${API_BASE}/user/login`, {
+        userName: userName.trim(),
         password,
       });
 
-      if (response.status === 200) {
-       
-        login(response.data)
-        navigate('/');
+      if (response.data?.status && response.data?.token) {
+        const ok = await login(response.data);
+        if (ok) {
+          navigate("/profile");
+        } else {
+          setError("Could not load user session. Please try again.");
+        }
+      } else {
+        setError(response.data?.message || "Invalid credentials");
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      setError(err.response?.data?.message || "Sign in failed. Please check your credentials.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <Container
-      maxWidth="lg"
+    <Box
       sx={{
-        padding: { xs: 2, sm: 3, md: 4, lg: 5 },
-        bgcolor: 'white',
-        mt: { xs: 2, sm: 3, md: 4 },
-        mb: { xs: 2, sm: 3, md: 4 },
-        height: 'auto',
-        width: { xs: '90%', sm: '70%', md: '50%', lg: '40%' },
-        boxShadow: '0 5px 8px 5px rgba(255, 105, 135,.3)',
-        borderRadius: '9px',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
+        minHeight: "82vh",
+        display: "flex",
+        alignItems: "center",
+        py: 6,
+        background: "radial-gradient(circle at top right, #D1FAE5 0%, #F4FAF7 55%, #ECFDF5 100%)",
       }}
     >
-      <Box
-        sx={{
-          height: '35vh',
-          width: '400px',
-          backgroundImage: `url(${logo})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: '50%',
-          backgroundPosition: 'center',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      ></Box>
-      <Typography
-        variant="h4"
-        fontSize={{ xs: '2rem', sm: '2.5rem', md: '3rem' }}
-        fontFamily={'Cambria, Cochin, Georgia, Times, "Times New Roman", serif'}
-        color="blue"
-        fontWeight={600}
-        sx={{ mt: { xs: 1, sm: 2 }, textAlign: 'center' }}
-      >
-        Sign In
-      </Typography>
-
-      <form style={{ width: '100%' }} onSubmit={handleLogin}>
-        {error && (
-          <Typography
-            variant="body2"
-            color="red"
-            sx={{ mt: 1, mb: 1, textAlign: 'center' }}
-          >
-            {error}
-          </Typography>
-        )}
-        <TextField
-          label="userName"
-          type="userName"
-          placeholder="abc@gmail.com"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={userName}
-          onChange={(e) => setuserName(e.target.value)}
-        />
-        <TextField
-          label="Password"
-          type="password"
-          placeholder="********"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <Button
-          type="submit"
-          variant="contained"
-          fullWidth
+      <Container maxWidth="xs">
+        <Paper
+          elevation={0}
           sx={{
-            mt: 2,
-            padding: { xs: 1, sm: 1.5 },
-            fontSize: { xs: '0.8rem', sm: '1rem' },
+            p: { xs: 3, sm: 4 },
+            borderRadius: 4,
+            border: "1px solid #A7F3D0",
+            boxShadow: "0 20px 45px rgba(6, 78, 59, 0.12)",
           }}
         >
-          Login
-        </Button>
-      </form>
+          <Box textAlign="center" mb={3}>
+            <Box
+              sx={{
+                width: 56,
+                height: 56,
+                borderRadius: "16px",
+                background: "linear-gradient(135deg, #064E3B 0%, #10B981 100%)",
+                color: "white",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                mx: "auto",
+                mb: 2,
+              }}
+            >
+              <LockOutlinedIcon fontSize="medium" />
+            </Box>
+            <Typography variant="h5" fontWeight={800} color="#064E3B">
+              Welcome Back
+            </Typography>
+            <Typography variant="body2" color="#3F6254" mt={0.5}>
+              Sign in to your IYEF student account
+            </Typography>
+          </Box>
 
-      <Button
-        onClick={() => navigate('/signup')}
-        sx={{
-          mt: 2,
-          fontSize: { xs: '0.8rem', sm: '1rem' },
-          color: 'blue',
-          textTransform: 'none',
-        }}
-      >
-        Don't have an account? Sign up now
-      </Button>
-    </Container>
+          {error && (
+            <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2 }}>
+              {error}
+            </Alert>
+          )}
+
+          <Box component="form" onSubmit={handleSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2.2 }}>
+            <TextField
+              fullWidth
+              label="Username"
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <PersonOutlineIcon sx={{ color: "#059669" }} />
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            <TextField
+              fullWidth
+              label="Password"
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={() => setShowPassword((p) => !p)} edge="end">
+                      {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              fullWidth
+              disabled={loading}
+              sx={{
+                py: 1.4,
+                fontWeight: 700,
+                background: "linear-gradient(90deg, #064E3B 0%, #059669 100%)",
+              }}
+            >
+              {loading ? <CircularProgress size={24} color="inherit" /> : "Sign In"}
+            </Button>
+          </Box>
+
+          <Typography variant="body2" align="center" sx={{ mt: 3, color: "#3F6254" }}>
+            Don&apos;t have an account?{" "}
+            <Link
+              component="button"
+              onClick={() => navigate("/signup")}
+              underline="hover"
+              sx={{ color: "#059669", fontWeight: 700 }}
+            >
+              Create one
+            </Link>
+          </Typography>
+        </Paper>
+      </Container>
+    </Box>
   );
 };
 

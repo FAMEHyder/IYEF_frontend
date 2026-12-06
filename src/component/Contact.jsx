@@ -1,111 +1,145 @@
-import { Typography, Container, Box, TextField, Button, Grid } from '@mui/material';
-import EmailIcon from '@mui/icons-material/Email';
-import PhoneIcon from '@mui/icons-material/Phone';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import ScheduleIcon from '@mui/icons-material/Schedule';
-import { useFormik } from 'formik';
-import * as Yup from 'yup';
-import backgroundImageUrl from '../image/pics.png';
-import emailjs from 'emailjs-com';
+import { useState } from "react";
+import {
+  Typography,
+  Container,
+  Box,
+  TextField,
+  Button,
+  Grid,
+  Paper,
+  Chip,
+  Alert,
+  CircularProgress,
+} from "@mui/material";
+import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import ScheduleIcon from "@mui/icons-material/Schedule";
+import SendIcon from "@mui/icons-material/Send";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import axios from "axios";
+import { API_BASE } from "../authContext/auth";
 
 const ContactUs = () => {
+  const [sending, setSending] = useState(false);
+  const [statusMsg, setStatusMsg] = useState({ type: "", text: "" });
+
   const formik = useFormik({
     initialValues: {
-      name: '',
-      email: '',
-      message: '',
+      name: "",
+      email: "",
+      message: "",
     },
     validationSchema: Yup.object({
-      name: Yup.string().required('Name is required'),
-      email: Yup.string().email('Invalid email address').required('Email is required'),
-      message: Yup.string().required('Message is required'),
+      name: Yup.string().required("Name is required"),
+      email: Yup.string().email("Invalid email address").required("Email is required"),
+      message: Yup.string().required("Message is required"),
     }),
-    onSubmit: (values, { resetForm }) => {
-      emailjs
-        .send(
-          'service_bko45nn',
-          'template_kuu4qem',
-          {
-            to_name: 'IYEF',
-            from_name: values.name,
-            from_email: values.email,
-            message: values.message,
-          },
-          'Gpm47Cw5Xb3Vf2MI3'
-        )
-        .then((result) => {
-          console.log('Email successfully sent:', result.text);
-          alert('Message sent successfully!');
-          resetForm();
-        })
-        .catch((error) => {
-          console.error('Error sending email:', error.text);
-          alert('Failed to send the message, please try again.');
+    onSubmit: async (values, { resetForm }) => {
+      setSending(true);
+      setStatusMsg({ type: "", text: "" });
+      try {
+        await axios.post(`${API_BASE}/contact/send`, values);
+        setStatusMsg({ type: "success", text: "Message sent successfully! Our team will get back to you soon." });
+        resetForm();
+      } catch (err) {
+        setStatusMsg({
+          type: "error",
+          text: err.response?.data?.message || "Failed to send message. Please try again.",
         });
+      } finally {
+        setSending(false);
+      }
     },
   });
 
-  return (
-    <Container sx={{ p: { xs: 2, md: 4 }, maxWidth: 'lg' }}>
-      <Box
-        sx={{
-          height: { xs: '200px', sm: '300px' },
-          width: '100%',
-          backgroundImage: `url(${backgroundImageUrl})`,
-          backgroundSize: '40%',
-          backgroundPosition: 'center',
-          borderRadius: 2,
-          backgroundRepeat: 'no-repeat',
-          mb: 4,
-        }}
-      />
+  const contactCards = [
+    { icon: <EmailIcon fontSize="large" />, title: "Email", lines: ["iyefofficial@gmail.com"] },
+    { icon: <PhoneIcon fontSize="large" />, title: "Phone", lines: ["+92-344 5254658", "+92-345 0881428"] },
+    { icon: <LocationOnIcon fontSize="large" />, title: "Address", lines: ["Roundu, Skardu, Gilgit-Baltistan"] },
+    { icon: <ScheduleIcon fontSize="large" />, title: "Support", lines: ["Available 24/7"] },
+  ];
 
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} sm={6} md={3}>
-          <Box sx={{ textAlign: 'center' }}>
-            <EmailIcon fontSize="large" color="primary" />
-            <Typography variant="h6">Email</Typography>
-            <Typography variant="body2">iyefofficial@gmail.com</Typography>
-          </Box>
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <Box sx={{ textAlign: 'center' }}>
-            <PhoneIcon fontSize="large" color="primary" />
-            <Typography variant="h6">Phone</Typography>
-            <Typography variant="body2">+923445254658</Typography>
-            <Typography variant="body2">+923450881428</Typography>
-          </Box>
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <Box sx={{ textAlign: 'center' }}>
-            <LocationOnIcon fontSize="large" color="primary" />
-            <Typography variant="h6">Address</Typography>
-            <Typography variant="body2">IQRA YOUTH EDUCATIONAL FOUNDATION</Typography>
-          </Box>
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <Box sx={{ textAlign: 'center' }}>
-            <ScheduleIcon fontSize="large" color="primary" />
-            <Typography variant="h6">Services</Typography>
-            <Typography variant="body2">24/7</Typography>
-          </Box>
-        </Grid>
+  return (
+    <Container maxWidth="lg" sx={{ py: 5 }}>
+      <Box textAlign="center" mb={4.5}>
+        <Chip label="Get In Touch" sx={{ bgcolor: "#D1FAE5", color: "#064E3B", fontWeight: 700, mb: 1.5 }} />
+        <Typography variant="h4" fontWeight={800} color="#064E3B">
+          Contact IYEF
+        </Typography>
+        <Typography variant="body1" color="#3F6254" mt={0.5}>
+          Have questions about Pre-Board registrations, scholarships, or membership? Reach out to us.
+        </Typography>
+      </Box>
+
+      <Grid container spacing={3} sx={{ mb: 5 }}>
+        {contactCards.map((card) => (
+          <Grid item xs={12} sm={6} md={3} key={card.title}>
+            <Paper
+              elevation={0}
+              sx={{
+                p: 3,
+                height: "100%",
+                textAlign: "center",
+                borderRadius: 3,
+                border: "1px solid #A7F3D0",
+                bgcolor: "#FFFFFF",
+              }}
+            >
+              <Box
+                sx={{
+                  width: 54,
+                  height: 54,
+                  borderRadius: "14px",
+                  bgcolor: "#ECFDF5",
+                  color: "#059669",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  mx: "auto",
+                  mb: 1.5,
+                }}
+              >
+                {card.icon}
+              </Box>
+              <Typography variant="h6" fontWeight={700} color="#064E3B" gutterBottom>
+                {card.title}
+              </Typography>
+              {card.lines.map((line) => (
+                <Typography variant="body2" color="#3F6254" key={line}>
+                  {line}
+                </Typography>
+              ))}
+            </Paper>
+          </Grid>
+        ))}
       </Grid>
 
-      <Box
+      <Paper
+        elevation={0}
         component="form"
         onSubmit={formik.handleSubmit}
         sx={{
-          p: { xs: 2, sm: 3 },
-          borderRadius: 2,
-          boxShadow: 3,
-          backgroundColor: 'white',
+          p: { xs: 3, sm: 5 },
+          borderRadius: 4,
+          border: "1px solid #A7F3D0",
+          boxShadow: "0 18px 40px rgba(6, 78, 59, 0.08)",
+          maxWidth: 780,
+          mx: "auto",
         }}
       >
-        <Typography variant="h5" gutterBottom textAlign="center">
-          Send us a Message
+        <Typography variant="h5" fontWeight={800} color="#064E3B" gutterBottom textAlign="center">
+          Send Us a Message
         </Typography>
-        <Grid container spacing={2}>
+
+        {statusMsg.text && (
+          <Alert severity={statusMsg.type} sx={{ my: 2 }}>
+            {statusMsg.text}
+          </Alert>
+        )}
+
+        <Grid container spacing={2.2} sx={{ mt: 1 }}>
           <Grid item xs={12} sm={6}>
             <TextField
               fullWidth
@@ -124,7 +158,7 @@ const ContactUs = () => {
               fullWidth
               id="email"
               name="email"
-              label="Email"
+              label="Email Address"
               type="email"
               value={formik.values.email}
               onChange={formik.handleChange}
@@ -133,35 +167,40 @@ const ContactUs = () => {
               helperText={formik.touched.email && formik.errors.email}
             />
           </Grid>
+          <Grid item xs={12}>
+            <TextField
+              fullWidth
+              id="message"
+              name="message"
+              label="Your Message"
+              multiline
+              rows={4}
+              value={formik.values.message}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.touched.message && Boolean(formik.errors.message)}
+              helperText={formik.touched.message && formik.errors.message}
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <Button
+              type="submit"
+              variant="contained"
+              fullWidth
+              size="large"
+              disabled={sending}
+              endIcon={!sending && <SendIcon />}
+              sx={{
+                py: 1.4,
+                fontWeight: 700,
+                background: "linear-gradient(90deg, #064E3B 0%, #059669 100%)",
+              }}
+            >
+              {sending ? <CircularProgress size={22} color="inherit" /> : "Send Message"}
+            </Button>
+          </Grid>
         </Grid>
-        <TextField
-          fullWidth
-          id="message"
-          name="message"
-          label="Message"
-          multiline
-          rows={4}
-          value={formik.values.message}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          error={formik.touched.message && Boolean(formik.errors.message)}
-          helperText={formik.touched.message && formik.errors.message}
-          sx={{ mt: 2 }}
-        />
-        <Button
-          type="submit"
-          variant="contained"
-          fullWidth
-          color="primary"
-          sx={{
-            mt: 2,
-            py: 1.5,
-            fontSize: '1rem',
-          }}
-        >
-          Send Message
-        </Button>
-      </Box>
+      </Paper>
     </Container>
   );
 };

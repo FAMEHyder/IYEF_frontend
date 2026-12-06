@@ -1,59 +1,60 @@
-import {create} from 'zustand';
-import axios from 'axios';
+import { create } from "zustand";
+import axios from "axios";
 
-// Define the Zustand store
+export const API_BASE = "http://localhost:8000";
+
 export const useAuthStore = create((set, get) => ({
-    user: null,
-    token: localStorage.getItem('authToken'),
-    userId: null,
-    // productDetails: [],
+  user: null,
+  token: localStorage.getItem("authToken") || null,
+  userId: localStorage.getItem("authUserId") || null,
+  initializing: true,
 
-    // Fetch user data
-    fetchUserData: async () => {
-        const { token, userId } = get();
-        console.log("Now userId is : ",userId)
-        if (!token || !userId) return;
-        try {
-            const response = await axios.get(`http://localhost:8000/user/users/${userId}`, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            set({ user: response.data.data });
-            console.log("User data in authcontext store ", response.data.data);
-        } catch (error) {
-            console.error('Failed to load user data:', error);
-            get().logout();
-        }
-    },
+  fetchUserData: async () => {
+    const { token, userId } = get();
+    if (!token || !userId) {
+      set({ initializing: false });
+      return null;
+    }
+    try {
+      const response = await axios.get(`${API_BASE}/user/users/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      set({ user: response.data.data, initializing: false });
+      return response.data.data;
+    } catch (error) {
+      console.error("Failed to load user data:", error);
+      get().logout();
+      set({ initializing: false });
+      return null;
+    }
+  },
 
-    // Login function
-    login: async (data) => {
-        const { token, userData } = data;
-        console.log("User Id and token: ",token,userData._id)   
-        try {
-            set({ token, userId: userData._id });
-            localStorage.setItem('authToken', token);
-    
-            // Call fetchUserData to ensure user data is updated
-            await get().fetchUserData();  // Ensure user data is loaded after login
-            return true;
-        } catch (error) {
-            console.error('Sorry Login failed:', error);
-            return false;
-        }
-    },
+  login: async (data) => {
+    const { token, userData } = data;
+    try {
+      localStorage.setItem("authToken", token);
+      localStorage.setItem("authUserId", userData._id);
+      set({ token, userId: userData._id, user: userData, initializing: false });
+      await get().fetchUserData();
+      return true;
+    } catch (error) {
+      console.error("Login failed:", error);
+      return false;
+    }
+  },
 
-    // Logout function
-    logout: () => {
-        set({ user: null, token: null, userId: null });
-        localStorage.removeItem('authToken');
-    },
+  logout: () => {
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("authUserId");
+    set({ user: null, token: null, userId: null, initializing: false });
+  },
 
-    // Check if the user is authenticated
-    checkAuthentication: (navigate) => {
-        const { token, user } = get();
-        if (!token || !user) {
-            navigate('/login'); // Redirect to Login if not authenticated
-            return false;
-        }
-        return true;
-    },}))
+  checkAuthentication: (navigate) => {
+    const { token, userId } = get();
+    if (!token || !userId) {
+      navigate("/signin");
+      return false;
+    }
+    return true;
+  },
+}));
